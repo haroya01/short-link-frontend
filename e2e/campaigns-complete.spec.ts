@@ -1,5 +1,6 @@
 import { expect, test, type Page, type Route } from "@playwright/test";
 import { mockBackend, signIn } from "./helpers/mock-backend";
+import { expectOnTop, toastBy } from "./helpers/on-top";
 
 const ID = 12;
 type Handler = (route: Route) => unknown;
@@ -196,6 +197,31 @@ test.describe("editing a batch", () => {
     await dialog.getByRole("button", { name: "저장", exact: true }).click();
     await expect.poll(() => bodies.length).toBe(1);
     expect(bodies[0]).toEqual({ name: "신주쿠역 동쪽", distributorName: "", areaLabel: "", quantity: 500, memo: "" });
+  });
+});
+
+test.describe("ending and downloading", () => {
+  test("ending now asks with a button that says what it does", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await backend(page);
+    await page.goto(`/ko/campaigns/${ID}`);
+    await page.getByRole("button", { name: "더 보기", exact: true }).click();
+    await page.getByRole("menuitem", { name: "지금 종료" }).click();
+    const dialog = page.getByRole("alertdialog").or(page.getByRole("dialog"));
+    await expect(dialog).toContainText("이 QR 캠페인을 지금 끝낼까요?");
+    await expect(dialog.getByRole("button", { name: "지금 종료", exact: true })).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "삭제", exact: true })).toHaveCount(0);
+  });
+
+  test("a QR ZIP that fails to download says so", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await backend(page, { [`GET /api/v1/campaigns/${ID}/batches/qr-zip`]: fail });
+    await page.goto(`/ko/campaigns/${ID}`);
+    await page.getByRole("button", { name: "QR ZIP", exact: true }).click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("button", { name: "다운로드", exact: true }).click();
+    await expectOnTop(toastBy(page, "QR을 내려받지 못했어요. 다시 시도해 주세요."));
+    await expect(dialog).toBeVisible();
   });
 });
 
