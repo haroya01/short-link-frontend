@@ -26,8 +26,8 @@ const graphemes =
     ? (text: string) => Array.from(new Intl.Segmenter("en", { granularity: "grapheme" }).segment(text), (s) => s.segment)
     : (text: string) => Array.from(text);
 
-export function avatarInitial(name: string): string {
-  const parts = graphemes(name.normalize("NFKC").trim().replace(/^@+/, ""));
+export function avatarInitial(name: string | null | undefined): string {
+  const parts = graphemes((name ?? "").normalize("NFKC").trim().replace(/^@+/, ""));
   const first = parts.find((g) => /^[\p{L}\p{N}]/u.test(g) && !/^\p{Lm}/u.test(g)) ?? parts[0] ?? "";
   return first.toLocaleUpperCase("en-US");
 }

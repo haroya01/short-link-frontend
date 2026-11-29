@@ -1,5 +1,6 @@
 import { viewerHeaders } from "@/lib/device-id";
 import { redactCard } from "@/modules/blog/lib/post-audience";
+import { hasAuthorName } from "@/modules/blog/lib/named-author";
 import { decodeRemoteItem, type RemoteItem } from "@/modules/notes/api/remote-trending";
 import type { Note } from "@/modules/notes/api/notes";
 import { fetchPublic, hasViewer, PUBLIC_POSTS_TAG, type FetchResult, type PublicFeedItem } from "./public-posts";
@@ -37,8 +38,8 @@ export interface HomePage {
 
 function tidy(page: HomePage): HomePage {
   const items = (Array.isArray(page?.items) ? page.items : []).flatMap((item): HomeItem[] => {
-    if (item?.kind === "note" && item.note) return [{ kind: "note", note: item.note }];
-    if (item?.kind === "post" && item.post) return [{ kind: "post", post: redactCard(item.post) }];
+    if (item?.kind === "note" && hasAuthorName(item.note)) return [{ kind: "note", note: item.note }];
+    if (item?.kind === "post" && hasAuthorName(item.post)) return [{ kind: "post", post: redactCard(item.post) }];
     if (item?.kind === "remote") {
       const remote = decodeRemoteItem((item as { remote?: unknown }).remote);
       return remote ? [{ kind: "remote", remote }] : [];

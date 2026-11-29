@@ -15,6 +15,7 @@ import {
 import { fetchPublicConnectionFeed, type ConnectionEvent } from "@/modules/blog/api/collections";
 import { ConnectionFeedInsert } from "@/modules/blog/components/connection-feed-insert";
 import { FeedCard, FeedList } from "@/modules/blog/components/feed-card";
+import { namedOnly } from "@/modules/blog/lib/named-author";
 import { useTagPrefs } from "@/modules/blog/lib/use-tag-prefs";
 import { useViewerId, useViewerList } from "@/modules/blog/lib/use-viewer-list";
 
@@ -199,7 +200,7 @@ export function FeedInfinite({
       // De-dupe defensively: a publish at the head between fetches can shift a post across pages.
       setItems((prev) => {
         const seen = new Set(prev.map(itemKey));
-        return [...prev, ...view.items.filter((i) => !seen.has(itemKey(i)))];
+        return [...prev, ...namedOnly(view.items).filter((i) => !seen.has(itemKey(i)))];
       });
       setPage(next);
       setHasNext(view.hasNext);

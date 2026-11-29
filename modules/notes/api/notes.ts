@@ -8,6 +8,7 @@ import {
   type PublicFeedView,
   type SeriesItemLink,
 } from "@/modules/blog/api/public-posts";
+import { namedOnly } from "@/modules/blog/lib/named-author";
 import { postAccessHeaders } from "@/modules/blog/lib/post-access";
 import type { AudienceFields } from "@/modules/blog/lib/post-audience";
 
@@ -339,7 +340,7 @@ export function searchNotes(query: string, page = 0): Promise<NoteFeed> {
   return request<NoteFeed>(
     `/api/v1/public/notes/search?q=${encodeURIComponent(query)}&page=${page}&size=20`,
     { method: "GET" },
-  );
+  ).then((feed) => ({ ...feed, items: namedOnly(feed.items) }));
 }
 
 export interface NoteListSummary {
@@ -423,7 +424,10 @@ export function listPostQuotes(postId: number, page = 0): Promise<PostQuotes> {
 /** Published blog posts that carry this note as a card, newest first. */
 export function listQuotingPosts(id: number, page = 0): Promise<PublicFeedView> {
   if (noteMocks) return Promise.resolve(noteMocks.mockQuotingPosts(id, page));
-  return request<PublicFeedView>(`/api/v1/public/notes/${id}/posts?page=${page}`, { method: "GET" });
+  return request<PublicFeedView>(`/api/v1/public/notes/${id}/posts?page=${page}`, { method: "GET" }).then((view) => ({
+    ...view,
+    items: namedOnly(view.items),
+  }));
 }
 
 /** Mastodon's edit history: the note as it reads now first, then each earlier version, newest first. */
