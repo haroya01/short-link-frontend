@@ -3912,6 +3912,7 @@
     "singleTitle": "{name} QR डाउनलोड करें",
     "zipDescription": "हर बैच का एक PNG, एक ही ZIP में।",
     "confirm": "डाउनलोड करें",
+    "failed": "QR डाउनलोड नहीं हो सका। फिर से कोशिश करें।",
     "sizeLabel": "आकार",
     "sizes": {
       "preview": "पूर्वावलोकन",

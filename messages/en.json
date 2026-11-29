@@ -3912,6 +3912,7 @@
     "singleTitle": "Download {name} QR",
     "zipDescription": "One PNG per batch, in a single ZIP.",
     "confirm": "Download",
+    "failed": "Couldn't download the QR. Try again.",
     "sizeLabel": "Size",
     "sizes": {
       "preview": "Preview",

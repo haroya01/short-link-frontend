@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ConfirmDialog } from "@/components/ui/dialog";
+import { useToast } from "@/components/ui/toast";
 import {
   campaignBatchQrUrl,
   campaignBatchesZipUrl,
@@ -44,6 +45,7 @@ export function QrDownloadDialog({
   target: Target | null;
 }) {
   const t = useTranslations("qrDownload");
+  const { toast } = useToast();
   const [size, setSize] = useState<QrDownloadOptions["size"]>(DEFAULTS.size);
   const [ec, setEc] = useState<QrDownloadOptions["ec"]>(DEFAULTS.ec);
   const [label, setLabel] = useState<boolean>(DEFAULTS.label);
@@ -87,7 +89,12 @@ export function QrDownloadDialog({
           target.kind === "zip"
             ? campaignBatchesZipUrl(target.campaignId, options)
             : campaignBatchQrUrl(target.campaignId, target.batchId, options);
-        await triggerDownload(url);
+        try {
+          await triggerDownload(url);
+        } catch (e) {
+          toast(t("failed"), "error");
+          throw e;
+        }
       }}
     >
       <div className="space-y-4">
