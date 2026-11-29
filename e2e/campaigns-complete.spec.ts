@@ -155,7 +155,8 @@ test.describe("campaign detail", () => {
   test("settings changes the name and clears the default URL, sending only what changed", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     const bodies: unknown[] = [];
-    let current = campaign({ defaultDestinationUrl: "https://shop.example.com/spring" });
+    const endsAt = new Date(Date.now() + 30 * 86_400_000).toISOString();
+    let current = campaign({ defaultDestinationUrl: "https://shop.example.com/spring", endsAt });
     await backend(page, {
       [`GET /api/v1/campaigns/${ID}`]: (route) => route.fulfill({ json: current }),
       [`PATCH /api/v1/campaigns/${ID}`]: (route) => {
