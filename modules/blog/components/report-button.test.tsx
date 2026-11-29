@@ -15,6 +15,7 @@ let host: HTMLDivElement;
 beforeEach(() => {
   vi.stubGlobal("React", React);
   vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => setTimeout(() => cb(0), 0));
+  vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
   host = document.createElement("div");
   document.body.append(host);
@@ -59,5 +60,18 @@ describe("a report asked from inside another overlay", () => {
     expect(onOpenChange).not.toHaveBeenCalled();
     dialog.parentElement!.querySelector(".scrim")!.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
     expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+});
+
+describe("a report asked from a menu on a phone-width screen", () => {
+  it("opens as a sheet over the page instead of hanging off the menu button", async () => {
+    vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
+    await act(async () =>
+      root.render(<ReportButton subjectType="POST" subjectId={7} open onOpenChange={vi.fn()} />),
+    );
+    expect(host.querySelector('[role="dialog"]')).toBeNull();
+    const dialog = document.body.querySelector<HTMLElement>('[role="dialog"]')!;
+    expect(dialog.className).not.toContain("absolute");
+    expect(dialog.parentElement!.className).toContain("fixed inset-0");
   });
 });
