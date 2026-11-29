@@ -116,7 +116,7 @@ export default function CampaignDetailPage() {
               pending={pending}
               onSettings={() => setSettingsOpen(true)}
               onEndNow={async () => {
-                if (!(await confirm({ title: t("confirmEnd"), description: t("confirmEndDesc"), destructive: true }))) return;
+                if (!(await confirm({ title: t("confirmEnd"), description: t("confirmEndDesc"), confirmLabel: t("actions.endNow"), destructive: true }))) return;
                 await run(() => endCampaignNow(campaign.id), t("ended"), t("endFailed"));
               }}
               onReapply={() => run(() => reapplyCampaignPolicy(campaign.id), t("reapplied"), t("reapplyFailed"))}
