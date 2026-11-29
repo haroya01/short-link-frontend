@@ -84,6 +84,9 @@ export function LinkProtectionSection({ shortCode }: { shortCode: string }) {
     }
   }
 
+  const dirty =
+    password.trim().length > 0 || removePassword || maxViewsInput.trim() !== (maxViews != null ? String(maxViews) : "");
+
   return (
     <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-card-flat">
       <div className="mb-3">
@@ -109,7 +112,7 @@ export function LinkProtectionSection({ shortCode }: { shortCode: string }) {
         {loadFailed && (
           <p role="alert" className="mr-auto text-[12px] text-red-600 dark:text-red-400">{tSection("loadFailed")}</p>
         )}
-        <Button variant="outline" size="sm" onClick={() => void save()} disabled={busy || loading || loadFailed}>
+        <Button variant="outline" size="sm" onClick={() => void save()} disabled={busy || loading || loadFailed || !dirty}>
           {t("save")}
         </Button>
       </div>
