@@ -52,7 +52,7 @@ export const CLIENT_MESSAGE_SCOPES = {
     "sidebar.blog", "sidebar.common",
   ],
   "blog/admin": ["abuseReports", "admin.servers", "blogAdminMetrics"],
-  "blog/analytics": ["blogWorkspace", "settings.profile.stats", "stats"],
+  "blog/analytics": ["blogWorkspace", "settings.profile.stats", "statLabels", "stats"],
   "blog/curation": ["blogWorkspace", "savedLibrary"],
   "blog/leads": ["settings.profile.leads"],
   "blog/login": ["blogLogin"],

@@ -12,7 +12,7 @@ vi.mock("./public-posts", () => ({
 
 import { listHome, listHomeSince } from "./home-feed";
 
-const note = { id: 1, body: "노트" };
+const note = { id: 1, body: "노트", author: { username: "yuna" } };
 const post = { id: 2, title: "글", author: { username: "minji" }, readMinutes: 3, commentCount: 0, likedByMe: null };
 
 afterEach(() => fetchPublic.mockReset());
@@ -68,6 +68,26 @@ describe("the home feed", () => {
     await expect(listHome("latest")).resolves.toEqual({ ok: true, data: { items: [{ kind: "note", note }], next: null } });
     fetchPublic.mockResolvedValue({ ok: true, data: {} });
     await expect(listHome("trending")).resolves.toEqual({ ok: true, data: { items: [], next: null } });
+  });
+
+  it("leaves out a note or post whose author has no username", async () => {
+    const nameless = { author: { username: null } };
+    fetchPublic.mockResolvedValue({
+      ok: true,
+      data: {
+        items: [
+          { kind: "post", post: { ...post, id: 9, ...nameless } },
+          { kind: "note", note },
+          { kind: "note", note: { ...note, id: 8, ...nameless } },
+          { kind: "post", post },
+        ],
+        next: null,
+      },
+    });
+    await expect(listHome("for-you")).resolves.toEqual({
+      ok: true,
+      data: { items: [{ kind: "note", note }, { kind: "post", post }], next: null },
+    });
   });
 
   it("passes a failure through so the feed can say so", async () => {

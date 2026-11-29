@@ -34,7 +34,7 @@ import { postHref } from "@/modules/blog/lib/author-href";
 import { blocksToMarkdown, markdownToBlocks } from "@/modules/blog/lib/markdown-to-blocks";
 import { upgradeLegacyCallouts } from "@/modules/blog/lib/callout";
 import { stampPublishCelebration } from "@/modules/blog/lib/celebrate-publish";
-import { isSavableSlug, normalizeSlugInput, slugForSave } from "@/modules/blog/lib/slug";
+import { isSavableSlug, normalizeSlugInput, randomPostSlug, slugForSave } from "@/modules/blog/lib/slug";
 import { setEditorDirty } from "@/modules/blog/lib/editor-dirty-store";
 import { useConfirm } from "@/components/ui/use-confirm";
 import { readStorageJson, removeStorageItem, writeStorageJson } from "@/lib/storage-json";
@@ -83,10 +83,6 @@ const isKept = (v: unknown): v is KeptDraft | null =>
     typeof (v as KeptDraft).markdown === "string");
 
 export type StatusAction = "publish" | "unpublish" | "republish" | "backToDraft";
-
-function randomSlug(): string {
-  return "draft-" + Math.random().toString(36).slice(2, 9);
-}
 
 function editorAddress(post: PostView | null): string {
   const path = window.location.pathname;
@@ -419,7 +415,7 @@ export function usePostEditor(
       const chosen = isSavableSlug(currentDraft.current.slug) ? slugForSave(currentDraft.current.slug) : "";
       for (let attempt = 0; ; attempt++) {
         try {
-          const slugToTry = attempt === 0 && chosen ? chosen : randomSlug();
+          const slugToTry = attempt === 0 && chosen ? chosen : randomPostSlug();
           const { audience: startAudience, room: startRoom } = currentDraft.current;
           const created = await createPost({
             slug: slugToTry,

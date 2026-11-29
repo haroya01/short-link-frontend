@@ -307,7 +307,7 @@ export function GalleryBlockDialog({ open, initialJson, onOpenChange, onSubmit, 
                           type="button"
                           onClick={() => removeSlot(slot.id)}
                           aria-label={t("remove")}
-                          className="absolute right-0.5 top-0.5 grid h-5 w-5 place-items-center rounded-full bg-black/60 text-white opacity-0 transition group-hover:opacity-100"
+                          className="absolute right-0.5 top-0.5 grid h-5 w-5 place-items-center rounded-full bg-black/60 text-white opacity-0 transition focus-visible:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100"
                         >
                           <X className="h-2.5 w-2.5" />
                         </button>

@@ -2,6 +2,7 @@ import { request } from "@/lib/api/client";
 import { readStorageString } from "@/lib/storage-json";
 import type { PublicAuthor, PublicFeedView } from "@/modules/blog/api/public-posts";
 import { blogMocks } from "@/modules/blog/api/_mock-gates";
+import { namedOnly } from "@/modules/blog/lib/named-author";
 import type { RemoteAccount } from "@/modules/notes/api/notes";
 
 const USE_MOCKS = process.env.NEXT_PUBLIC_USE_MOCKS === "1";
@@ -28,7 +29,7 @@ export function listFollowingFeed(page = 0, size = 24): Promise<FollowingFeedVie
   if (blogMocks) return Promise.resolve(blogMocks.mockFollowingFeed(page));
   return request<FollowingFeedView>(`/api/v1/feed/following?page=${page}&size=${size}`, {
     method: "GET",
-  });
+  }).then((view) => ({ ...view, items: namedOnly(view.items) }));
 }
 
 export interface FollowStatus {

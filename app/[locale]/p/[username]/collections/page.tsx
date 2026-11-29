@@ -20,10 +20,11 @@ export const revalidate = 30;
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ username: string }>;
+  params: Promise<{ locale: string; username: string }>;
 }): Promise<Metadata> {
-  const { username } = await params;
-  return authorSectionMetadata(await headers(), username, "collections");
+  const { locale, username } = await params;
+  const t = await getTranslations({ locale, namespace: "publicPost" });
+  return authorSectionMetadata(await headers(), username, "collections", t("tabCollections"));
 }
 
 /**

@@ -85,8 +85,8 @@ describe("importing .md files", () => {
     const slugs = createPost.mock.calls.map(([payload]) => (payload as { slug: string }).slug);
     expect(slugs[0]).toBe("velog-moved-post");
     expect(slugs[1]).toBe("taken");
-    expect(slugs[2]).toMatch(/^draft-[a-z0-9]+$/);
-    expect(slugs[3]).toMatch(/^draft-[a-z0-9]+$/);
+    expect(slugs[2]).toMatch(/^[a-z0-9]{8}$/);
+    expect(slugs[3]).toMatch(/^[a-z0-9]{8}$/);
     expect(slugs).toHaveLength(4);
     expect(toast).toHaveBeenCalledWith('importDone:{"count":3}', "success");
     expect(host.querySelector('[role="alert"]')).toBeNull();

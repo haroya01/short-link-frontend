@@ -3912,6 +3912,7 @@
     "singleTitle": "{name}のQRをダウンロード",
     "zipDescription": "配布先ごとの PNG を ZIP ひとつにまとめてダウンロードします。",
     "confirm": "ダウンロード",
+    "failed": "QR をダウンロードできませんでした。もう一度お試しください。",
     "sizeLabel": "サイズ",
     "sizes": {
       "preview": "プレビュー",

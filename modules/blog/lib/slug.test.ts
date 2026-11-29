@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isSavableSlug, normalizeSlugInput, slugForSave } from "./slug";
+import { isSavableSlug, normalizeSlugInput, randomPostSlug, slugForSave } from "./slug";
 
 const BACKEND_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -31,5 +31,14 @@ describe("slug normalization", () => {
     expect(isSavableSlug("a-")).toBe(false);
     expect(isSavableSlug("ab")).toBe(true);
     expect(isSavableSlug("글-qa")).toBe(true);
+  });
+
+  it("a made-up address is a plain eight characters the backend accepts, with no draft marker", () => {
+    for (let i = 0; i < 200; i++) {
+      const slug = randomPostSlug();
+      expect(slug).toMatch(/^[a-z0-9]{8}$/);
+      expect(slugForSave(slug)).toBe(slug);
+      expect(slug).not.toContain("draft");
+    }
   });
 });

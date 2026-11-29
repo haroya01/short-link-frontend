@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { useDismiss } from "@/hooks/use-dismiss";
 import { useKeyboardInset } from "@/hooks/use-keyboard-inset";
+import { useNarrowViewport } from "@/hooks/use-narrow-viewport";
 import { useFocusTrap } from "@/hooks/use-focus-trap";
 import { useToast } from "@/components/ui/toast";
 import { useAuth } from "@/lib/auth";
@@ -79,7 +80,8 @@ export function ReportButton({
   const ref = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
-  const layered = layerClassName !== undefined;
+  const narrow = useNarrowViewport();
+  const layered = layerClassName !== undefined || narrow;
   useDismiss(open, layered ? dialogRef : ref, () => setOpen(false));
   useLayoutEffect(() => {
     if (layered || !open || !ref.current || !dialogRef.current) return;
@@ -230,7 +232,7 @@ export function ReportButton({
 
         {open && !layered && panel}
       </div>
-      {open && layered && <ReportLayer className={layerClassName}>{panel}</ReportLayer>}
+      {open && layered && <ReportLayer className={layerClassName ?? "z-50"}>{panel}</ReportLayer>}
     </>
   );
 }

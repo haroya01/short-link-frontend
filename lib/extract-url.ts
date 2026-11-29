@@ -23,3 +23,10 @@ export function extractUrl(text: string): string | null {
   const candidate = match[0].replace(/[.,!?;:]+$/, "");
   return isHttpUrl(candidate) ? candidate : null;
 }
+
+const BARE_HOST = /^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z][a-z0-9-]*[a-z0-9](?::\d{1,5})?(?:[/?#]\S*)?$/i;
+
+export function withHttps(input: string): string {
+  const typed = input.trim();
+  return BARE_HOST.test(typed) ? `https://${typed}` : typed;
+}

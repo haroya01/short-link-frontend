@@ -3912,6 +3912,7 @@
     "singleTitle": "Download {name} QR",
     "zipDescription": "One PNG per batch, in a single ZIP.",
     "confirm": "Download",
+    "failed": "Couldn't download the QR. Try again.",
     "sizeLabel": "Size",
     "sizes": {
       "preview": "Preview",
@@ -5085,7 +5086,7 @@
     "viewAll": "All",
     "allEmpty": "No notes in your rooms yet.",
     "allReplies": "{count, plural, one {View # comment} other {View all # comments}}",
-    "post": "Post",
+    "post": "Long post",
     "writePost": "Write a post in {room}",
     "leaveDeleteHint": "Deleting removes all your notes, blog posts and comments in this room.",
     "liveNew": "{count, plural, one {# new note} other {# new notes}}"

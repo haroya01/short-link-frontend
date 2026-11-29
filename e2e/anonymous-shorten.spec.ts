@@ -74,6 +74,32 @@ test.describe("anonymous shorten flow", () => {
     ).toBeVisible();
   });
 
+  test("an address typed without http is shortened as https", async ({ page }) => {
+    const sent: string[] = [];
+    page.on("request", (request) => {
+      if (request.method() === "POST" && new URL(request.url()).pathname === "/api/v1/links") sent.push(request.postDataJSON().url);
+    });
+    await page.goto("/ko");
+    const input = page.getByPlaceholder("긴 주소 붙여넣기").filter({ visible: true });
+    await input.fill("www.example.com/some/path");
+    await input.press("Enter");
+    await expect(page.getByTestId("result-line").first()).toBeVisible({ timeout: 10000 });
+    expect(sent).toEqual(["https://www.example.com/some/path"]);
+  });
+
+  test("text that is not an address gets the form's own message, not the browser's bubble", async ({ page }) => {
+    let created = 0;
+    page.on("request", (request) => {
+      if (request.method() === "POST" && new URL(request.url()).pathname === "/api/v1/links") created += 1;
+    });
+    await page.goto("/ko");
+    const input = page.getByPlaceholder("긴 주소 붙여넣기").filter({ visible: true });
+    await input.fill("not a url");
+    await input.press("Enter");
+    await expect(page.getByRole("alert").filter({ hasText: /http:\/\/ 또는 https:\/\/.*올바른 URL/ })).toBeVisible();
+    expect(created).toBe(0);
+  });
+
   test("whispers expiry + signup for anonymous user", async ({ page }) => {
     await page.goto("/ko");
     await page.getByPlaceholder("긴 주소 붙여넣기").filter({ visible: true }).fill("https://example.com/cta-test");

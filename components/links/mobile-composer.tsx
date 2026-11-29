@@ -14,7 +14,7 @@ import { shortenPayload } from "@/components/links/shorten/payload";
 import { useHideOnScroll } from "@/hooks/use-hide-on-scroll";
 import { isValidUrl, shortenUrl } from "@/lib/api";
 import { useApiErrorMessage } from "@/lib/error-messages";
-import { extractUrl } from "@/lib/extract-url";
+import { extractUrl, withHttps } from "@/lib/extract-url";
 import { cn } from "@/lib/utils";
 
 const CODE_PATTERN = /^[0-9A-Za-z]{3,16}$/;
@@ -61,7 +61,7 @@ export function MobileComposer({ initialUrl, onCreated, hidden = false }: { init
       inputRef.current?.focus();
       return;
     }
-    const url = extractUrl(raw);
+    const url = extractUrl(raw) ?? extractUrl(withHttps(raw));
     if (!url || !isValidUrl(url)) {
       setError(t("noUrl"));
       inputRef.current?.focus();
@@ -113,6 +113,7 @@ export function MobileComposer({ initialUrl, onCreated, hidden = false }: { init
           e.preventDefault();
           void shorten(value);
         }}
+        noValidate
         data-composer-bar
         className={cn(
           "fixed inset-x-0 bottom-[var(--bottom-nav-h)] z-30 border-t border-slate-200/80 bg-white px-3 pb-1 pt-2.5 transition-transform duration-200 motion-reduce:transition-none dark:border-slate-800/80 dark:bg-slate-950 sm:hidden",

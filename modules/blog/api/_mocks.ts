@@ -210,6 +210,31 @@ function regionFeedItem(): PublicFeedItem {
   return { ...region, regionRestricted: true, excerpt: null, ogImageUrl: null, thumbnailUrl: null, tags: [], viewCount: 0, likeCount: 0 };
 }
 
+export const MOCK_NAMELESS_TITLE = "이름을 정하지 않은 계정이 올린 글";
+const NAMELESS_AUTHOR = { id: 9049, username: null, bio: null, avatarUrl: null, displayName: null } as unknown as PublicAuthor;
+const NAMELESS_ITEM: PublicFeedItem = {
+  id: 9160,
+  author: NAMELESS_AUTHOR,
+  slug: "1",
+  title: MOCK_NAMELESS_TITLE,
+  excerpt: null,
+  ogImageUrl: null,
+  thumbnailUrl: null,
+  languageTag: "ko",
+  tags: ["개발"],
+  publishedAt: "2026-05-31T09:00:00Z",
+  viewCount: 0,
+  likeCount: 0,
+  series: null,
+};
+
+function namelessRows(q?: string, tag?: string): PublicFeedItem[] {
+  if (tag && !NAMELESS_ITEM.tags.includes(tag)) return [];
+  const needle = q?.toLowerCase();
+  if (needle && !NAMELESS_ITEM.title.toLowerCase().includes(needle) && !NAMELESS_ITEM.tags.some((t) => t.toLowerCase().includes(needle))) return [];
+  return [NAMELESS_ITEM];
+}
+
 function matching(items: PublicFeedItem[], q?: string): PublicFeedItem[] {
   if (!q) return items;
   const needle = q.toLowerCase();
@@ -241,6 +266,7 @@ export function mockFeedView({
   }
   if (!tag) items = [...items, ...matching([regionFeedItem()], q)];
   if (sort === "trending") items = [...items].sort((a, b) => b.viewCount - a.viewCount);
+  items = [...namelessRows(q, tag), ...items];
   return { items, page: 0, size: 24, hasNext: false };
 }
 
@@ -289,7 +315,7 @@ export function mockSuggestedAuthors(limit: number, viewer: boolean): SuggestedA
   const authors = viewer
     ? MOCK_SUGGESTED_AUTHORS.filter(({ author }) => !MOCK_HIDDEN_FROM_VIEWER.has(author.username))
     : MOCK_SUGGESTED_AUTHORS;
-  return authors.slice(0, limit);
+  return [{ author: NAMELESS_AUTHOR, postCount: 1 }, ...authors.slice(0, limit)];
 }
 
 /**

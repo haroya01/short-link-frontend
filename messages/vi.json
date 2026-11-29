@@ -3912,6 +3912,7 @@
     "singleTitle": "Tải QR {name}",
     "zipDescription": "Mỗi đợt một ảnh PNG, gộp trong một tệp ZIP.",
     "confirm": "Tải về",
+    "failed": "Không tải được QR. Hãy thử lại.",
     "sizeLabel": "Kích thước",
     "sizes": {
       "preview": "Xem trước",

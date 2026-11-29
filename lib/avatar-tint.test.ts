@@ -53,4 +53,8 @@ describe("avatarInitial", () => {
   ])("%j → %j", (name, initial) => {
     expect(avatarInitial(name)).toBe(initial);
   });
+
+  it.each([null, undefined])("a missing name (%j) gives no initial", (name) => {
+    expect(avatarInitial(name)).toBe("");
+  });
 });

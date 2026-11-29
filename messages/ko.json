@@ -3017,7 +3017,7 @@
     "appsTitle": "앱",
     "apps": {
       "links": "kurl.me 앱",
-      "blog": "컬로그 앱"
+      "blog": "kurl log 앱"
     },
     "appsScanHint": "폰 카메라로 QR을 찍으면 App Store가 열려요",
     "accountTitle": "계정",
@@ -3912,6 +3912,7 @@
     "singleTitle": "{name} QR 다운로드",
     "zipDescription": "배포 묶음마다 PNG 하나씩, ZIP 하나로 받아요.",
     "confirm": "다운로드",
+    "failed": "QR을 내려받지 못했어요. 다시 시도해 주세요.",
     "sizeLabel": "크기",
     "sizes": {
       "preview": "미리보기",

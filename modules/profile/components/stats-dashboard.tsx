@@ -9,6 +9,7 @@ import { Heatmap } from "@/components/links/stats/charts/heatmap";
 import { CountryTable } from "@/components/links/stats/country-table";
 import { BreakdownList } from "@/components/links/stats/breakdown-list";
 import { Section } from "@/components/common/section";
+import { useStatsLabels } from "@/lib/stats-labels";
 
 /**
  * Renders a {@link ProfileStats} payload as the full chart dashboard. Shared component — now
@@ -19,7 +20,7 @@ import { Section } from "@/components/common/section";
  */
 export function ProfileStatsDashboard({ data }: { data: ProfileStats }) {
   const t = useTranslations("settings.profile.stats");
-  const tBreak = useTranslations("stats.breakdown");
+  const labels = useStatsLabels();
 
   return (
     <div className="space-y-6">
@@ -54,7 +55,7 @@ export function ProfileStatsDashboard({ data }: { data: ProfileStats }) {
         <Section id="section-device" title={t("devices.title")} description={t("devices.desc")}>
           <BreakdownList
             items={data.deviceVisits.map((d) => ({
-              label: d.device || tBreak("unknown"),
+              label: labels.device(d.device),
               count: d.count,
             }))}
           />
@@ -62,7 +63,7 @@ export function ProfileStatsDashboard({ data }: { data: ProfileStats }) {
         <Section title={t("browsers.title")} description={t("browsers.desc")}>
           <BreakdownList
             items={data.browserVisits.map((b) => ({
-              label: b.browser || tBreak("unknown"),
+              label: labels.browser(b.browser),
               count: b.count,
             }))}
           />
@@ -73,7 +74,7 @@ export function ProfileStatsDashboard({ data }: { data: ProfileStats }) {
         <Section title={t("referrers.title")} description={t("referrers.desc")}>
           <BreakdownList
             items={data.referrerHostVisits.map((r) => ({
-              label: r.host || tBreak("direct"),
+              label: r.host || labels.channel("direct"),
               count: r.count,
             }))}
           />
@@ -81,7 +82,7 @@ export function ProfileStatsDashboard({ data }: { data: ProfileStats }) {
         <Section title={t("channels.title")} description={t("channels.desc")}>
           <BreakdownList
             items={data.sourceChannelVisits.map((s) => ({
-              label: s.source || tBreak("unknown"),
+              label: s.source ? labels.channel(s.source) : labels.unknown,
               count: s.count,
             }))}
           />

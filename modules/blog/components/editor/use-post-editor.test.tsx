@@ -299,7 +299,7 @@ describe("a new post exists only once there is something to keep", () => {
     await act(async () => { await vi.advanceTimersByTimeAsync(4000); });
     expect(api.createPost).toHaveBeenCalledOnce();
     expect(api.createPost).toHaveBeenCalledWith(expect.objectContaining({
-      title: "A first line", slug: expect.stringMatching(/^draft-/),
+      title: "A first line", slug: expect.stringMatching(/^[a-z0-9]{8}$/),
     }));
     expect(api.updatePostMetadata).toHaveBeenLastCalledWith(77, expect.objectContaining({
       title: "A first line", slug: "draft-new",
@@ -418,6 +418,22 @@ describe("the browser's Back leaves the editor like its own back button", () => 
     await pressBack();
     expect(back).toHaveBeenCalledOnce();
     expect(api.updatePostMetadata).not.toHaveBeenCalled();
+  });
+});
+
+describe("a post that already has an address", () => {
+  it("keeps a draft- address from before through an edit, and makes no new post", async () => {
+    api.getPost.mockResolvedValue({ ...POST, slug: "draft-j2kile9" });
+    await mount();
+    expect(editor.slug).toBe("draft-j2kile9");
+    await act(async () => {
+      editor.setTitle("제목을 고친 글");
+      editor.setMarkdown("본문");
+    });
+    await act(async () => { await vi.advanceTimersByTimeAsync(5000); });
+    expect(api.createPost).not.toHaveBeenCalled();
+    expect(api.updatePostMetadata).toHaveBeenLastCalledWith(16, expect.objectContaining({ slug: "draft-j2kile9" }));
+    expect(editor.slug).toBe("draft-j2kile9");
   });
 });
 

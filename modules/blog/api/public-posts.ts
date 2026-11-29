@@ -7,6 +7,7 @@ const roomMocks: typeof import("@/modules/rooms/api/_mocks") | null =
 import { fetchWithTimeout } from "@/lib/api/fetch-timeout";
 import { freshToken, mockEmpty, mockFailure, readToken } from "@/lib/api/client";
 import { redactCard, type AudienceFields } from "@/modules/blog/lib/post-audience";
+import { namedOnly } from "@/modules/blog/lib/named-author";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "";
 
@@ -293,7 +294,7 @@ export function listPublicFeed(
 }
 
 function redactFeedView(view: PublicFeedView): PublicFeedView {
-  return { ...view, items: view.items.map(redactCard) };
+  return { ...view, items: namedOnly(view.items).map(redactCard) };
 }
 
 function redactFeedResult(result: FetchResult<PublicFeedView>): FetchResult<PublicFeedView> {
@@ -484,8 +485,10 @@ export interface SuggestedAuthor {
 
 export function listSuggestedAuthors(limit = 5): Promise<FetchResult<SuggestedAuthor[]>> {
   if (blogMocks)
-    return Promise.resolve({ ok: true, data: blogMocks.mockSuggestedAuthors(limit, hasViewer()) });
-  return fetchPublic<SuggestedAuthor[]>(`/api/v1/public/authors?limit=${limit}`);
+    return Promise.resolve({ ok: true, data: namedOnly(blogMocks.mockSuggestedAuthors(limit, hasViewer())) });
+  return fetchPublic<SuggestedAuthor[]>(`/api/v1/public/authors?limit=${limit}`).then((result) =>
+    result.ok ? { ok: true, data: namedOnly(result.data) } : result,
+  );
 }
 
 export function listPublicSeries(username: string): Promise<FetchResult<PublicSeriesList>> {

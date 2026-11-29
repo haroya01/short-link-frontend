@@ -62,12 +62,22 @@ type EntryInput = {
     | EmailFormConfig;
 };
 
+export function sampleDestination(originalUrl: string | undefined): string {
+  if (!originalUrl) return "https://example.com/";
+  if (originalUrl.startsWith("mailto:")) return originalUrl;
+  try {
+    return `${new URL(originalUrl).origin}/`;
+  } catch {
+    return "https://example.com/";
+  }
+}
+
 function entry(input: EntryInput, idx: number): PublicProfileEntry {
   return {
     kind: input.kind,
     id: input.id ?? idx + 1,
     shortCode: input.shortCode ?? null,
-    shortUrl: input.shortCode ? `https://kurl.me/${input.shortCode}` : null,
+    shortUrl: input.shortCode ? sampleDestination(input.originalUrl) : null,
     originalUrl: input.originalUrl ?? null,
     ogTitle: input.ogTitle ?? null,
     ogImage: input.ogImage ?? null,
@@ -105,7 +115,7 @@ const SPECS: ProfileSpec[] = [
           name: "도현 커피",
           title: null,
           company: "도현 커피 · 성수",
-          email: "hello@dohyun.coffee",
+          email: "hello@example.com",
           phone: "02-1234-5678",
           address: "서울 성동구 성수이로 12",
           website: null,
@@ -154,10 +164,10 @@ const SPECS: ProfileSpec[] = [
           name: "Haruka",
           title: "Backend Engineer",
           company: "Freelance",
-          email: "hi@haruka.dev",
+          email: "haruka@example.com",
           phone: null,
           address: null,
-          website: "https://haruka.dev",
+          website: "https://example.com",
           logoUrl: null,
           logoFocalX: 50,
           logoFocalY: 50,
@@ -175,7 +185,7 @@ const SPECS: ProfileSpec[] = [
       {
         kind: "LINK",
         shortCode: "hpf",
-        originalUrl: "https://haruka.dev",
+        originalUrl: "https://example.com/portfolio",
         ogTitle: "Portfolio · 2024 →",
         ogImage: local("1517694712202-14dd9538aa97"),
         clickCount: 86,
@@ -254,7 +264,7 @@ const SPECS: ProfileSpec[] = [
       {
         kind: "LINK",
         shortCode: "soct",
-        originalUrl: "mailto:sora@shotby.com",
+        originalUrl: "mailto:sora@example.com",
         ogTitle: "촬영 문의하기",
         ogImage: local("1452587925148-ce544e77e70d"),
         highlighted: true,

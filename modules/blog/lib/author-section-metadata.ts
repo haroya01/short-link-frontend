@@ -6,9 +6,10 @@ export function authorSectionMetadata(
   headers: HeaderReader,
   username: string,
   section: "about" | "collections",
+  label: string,
   description?: string | null,
 ): Metadata {
-  const title = `${section === "about" ? "About" : "Collections"} · @${username}`;
+  const title = `${label} · @${username}`;
   const url = `${authorBaseUrl(headers, username)}/${section}`;
   return {
     title,

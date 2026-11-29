@@ -25,3 +25,9 @@ export function slugForSave(v: string): string {
 export function isSavableSlug(v: string): boolean {
   return slugForSave(v).length >= 2;
 }
+
+export function randomPostSlug(): string {
+  let slug = "";
+  while (slug.length < 8) slug += Math.random().toString(36).slice(2);
+  return slug.slice(0, 8);
+}
