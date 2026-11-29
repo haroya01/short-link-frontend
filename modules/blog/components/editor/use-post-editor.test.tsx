@@ -421,6 +421,22 @@ describe("the browser's Back leaves the editor like its own back button", () => 
   });
 });
 
+describe("a post that already has an address", () => {
+  it("keeps a draft- address from before through an edit, and makes no new post", async () => {
+    api.getPost.mockResolvedValue({ ...POST, slug: "draft-j2kile9" });
+    await mount();
+    expect(editor.slug).toBe("draft-j2kile9");
+    await act(async () => {
+      editor.setTitle("제목을 고친 글");
+      editor.setMarkdown("본문");
+    });
+    await act(async () => { await vi.advanceTimersByTimeAsync(5000); });
+    expect(api.createPost).not.toHaveBeenCalled();
+    expect(api.updatePostMetadata).toHaveBeenLastCalledWith(16, expect.objectContaining({ slug: "draft-j2kile9" }));
+    expect(editor.slug).toBe("draft-j2kile9");
+  });
+});
+
 describe("a slug the server would refuse never blocks the title and body", () => {
   it("leaves an emptied or one-letter slug out of the save", async () => {
     await mount();
