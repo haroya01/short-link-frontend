@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { ApiError, isValidUrl, shortenUrl } from "@/lib/api";
-import { extractUrl } from "@/lib/extract-url";
+import { extractUrl, withHttps } from "@/lib/extract-url";
 import { prewarmPowToken } from "@/lib/pow";
 import { inert } from "@/lib/utils";
 import { track } from "@/components/common/posthog-provider";
@@ -82,7 +82,7 @@ export function ShortenForm({
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    await shorten(url.trim());
+    await shorten(withHttps(url));
   }
 
   /** 붙여넣기는 칸을 채우기만 한다 — 코드·만료·비밀번호를 고를 틈을 두려고 단축은 버튼(Enter)으로만.
@@ -149,7 +149,7 @@ export function ShortenForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-3">
+    <form onSubmit={handleSubmit} noValidate className="space-y-3">
       {hero ? (
         /* 에러 중엔 빨강이 포커스 링보다 세다 — 제출 직후 포커스가 버튼(칸 안)에 남아
            focus-within 링이 이기면 빨간 메시지와 신호가 엇갈린다. 타이핑을 시작하면
