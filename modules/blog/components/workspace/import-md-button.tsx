@@ -8,11 +8,7 @@ import { ApiError } from "@/lib/api/client";
 import { useToast } from "@/components/ui/toast";
 import { createPost, replaceBlocks, updatePostMetadata } from "@/modules/blog/api/posts";
 import { markdownToBlocks } from "@/modules/blog/lib/markdown-to-blocks";
-import { isSavableSlug, slugForSave } from "@/modules/blog/lib/slug";
-
-function randomSlug(): string {
-  return "draft-" + Math.random().toString(36).slice(2, 9);
-}
+import { isSavableSlug, randomPostSlug, slugForSave } from "@/modules/blog/lib/slug";
 
 /**
  * 한 .md 파일 → 초안 한 편. 다른 플랫폼(velog 등)에서 받은 마크다운을 그대로 끌어오는 이주 통로 —
@@ -69,7 +65,7 @@ async function createImported(title: string, slug: string | null) {
       if (!(e instanceof ApiError && e.detail.code === "SLUG_CONFLICT")) throw e;
     }
   }
-  return createPost({ slug: randomSlug(), title });
+  return createPost({ slug: randomPostSlug(), title });
 }
 
 export function ImportMdButton({ onDone }: { onDone?: () => void }) {

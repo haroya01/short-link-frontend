@@ -51,6 +51,7 @@ test.describe("desktop", () => {
     await page.getByRole("link", { name: /^임시저장 주소가 겹친 글/ }).click();
     await expect(page.locator(".tiptap")).toContainText("옮겨 온 본문", { timeout: 30_000 });
     await page.getByRole("button", { name: "발행", exact: true }).click();
-    await expect(address).toHaveText(/\/draft-[a-z0-9]+$/);
+    await expect(address).toHaveText(/\/[a-z0-9]{8}$/);
+    await expect(address).not.toHaveText(/draft-/);
   });
 });
