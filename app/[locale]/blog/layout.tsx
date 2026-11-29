@@ -5,7 +5,11 @@ import { MessagesScope } from "@/i18n/messages-scope";
 import { IOS_APP_ID } from "@/lib/app-store";
 import { BlogChrome } from "./blog-chrome";
 
-export const metadata: Metadata = { itunes: { appId: IOS_APP_ID.blog } };
+export const metadata: Metadata = {
+  title: { default: "kurl log", template: "%s" },
+  openGraph: { type: "website", siteName: "kurl log", title: "kurl log" },
+  itunes: { appId: IOS_APP_ID.blog },
+};
 
 /**
  * 블로그 세그먼트의 서버 레이아웃 — 블로그 클라이언트 컴포넌트가 쓰는 메시지 스코프를 싣고,
