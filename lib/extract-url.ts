@@ -26,7 +26,6 @@ export function extractUrl(text: string): string | null {
 
 const BARE_HOST = /^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z][a-z0-9-]*[a-z0-9](?::\d{1,5})?(?:[/?#]\S*)?$/i;
 
-/** `naver.com/a` → `https://naver.com/a`. Anything that already has a scheme, or does not read as a host, is returned as typed. */
 export function withHttps(input: string): string {
   const typed = input.trim();
   return BARE_HOST.test(typed) ? `https://${typed}` : typed;
