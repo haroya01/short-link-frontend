@@ -6,5 +6,5 @@ export function hasAuthorName(item: MaybeNamed): boolean {
 }
 
 export function namedOnly<T extends MaybeNamed>(items: readonly T[] | null | undefined): T[] {
-  return (items ?? []).filter(hasAuthorName);
+  return Array.isArray(items) ? items.filter(hasAuthorName) : [];
 }

@@ -299,7 +299,7 @@ describe("a new post exists only once there is something to keep", () => {
     await act(async () => { await vi.advanceTimersByTimeAsync(4000); });
     expect(api.createPost).toHaveBeenCalledOnce();
     expect(api.createPost).toHaveBeenCalledWith(expect.objectContaining({
-      title: "A first line", slug: expect.stringMatching(/^draft-/),
+      title: "A first line", slug: expect.stringMatching(/^[a-z0-9]{8}$/),
     }));
     expect(api.updatePostMetadata).toHaveBeenLastCalledWith(77, expect.objectContaining({
       title: "A first line", slug: "draft-new",

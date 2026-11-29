@@ -230,7 +230,8 @@ const NAMELESS_ITEM: PublicFeedItem = {
 
 function namelessRows(q?: string, tag?: string): PublicFeedItem[] {
   if (tag && !NAMELESS_ITEM.tags.includes(tag)) return [];
-  if (q && !NAMELESS_ITEM.title.toLowerCase().includes(q.toLowerCase())) return [];
+  const needle = q?.toLowerCase();
+  if (needle && !NAMELESS_ITEM.title.toLowerCase().includes(needle) && !NAMELESS_ITEM.tags.some((t) => t.toLowerCase().includes(needle))) return [];
   return [NAMELESS_ITEM];
 }
 
