@@ -18,6 +18,7 @@ type ShortenedItem = {
   res: CreateLinkResponse;
   originalUrl: string;
   passwordRequested: boolean;
+  expiryRequested: boolean;
 };
 
 type Props = {
@@ -132,7 +133,14 @@ export function ShortenForm({
         has_expiry: Boolean(payload.expiresAt),
         has_password: Boolean(payload.password),
       });
-      onShortened([{ res, originalUrl: trimmed, passwordRequested: Boolean(payload.password) }]);
+      onShortened([
+        {
+          res,
+          originalUrl: trimmed,
+          passwordRequested: Boolean(payload.password),
+          expiryRequested: Boolean(payload.expiresAt),
+        },
+      ]);
       setUrl("");
       setCustomCode("");
       setExpiresAt("");

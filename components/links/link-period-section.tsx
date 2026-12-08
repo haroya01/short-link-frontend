@@ -11,6 +11,7 @@ import { buildExpiryPatch, toLocalInput } from "@/components/links/edit-link-dia
 import { useInvalidateLinks } from "@/lib/api/links.queries";
 import { getLinkDetail, setLinkVisitOptions, updateLink } from "@/lib/api/links";
 import { useApiErrorMessage } from "@/lib/error-messages";
+import { useLatest } from "@/hooks/use-latest";
 
 function tomorrowMorning(): string {
   const d = new Date();
@@ -20,7 +21,15 @@ function tomorrowMorning(): string {
 }
 
 /** 이 링크가 언제 열리고 언제 닫히는지 — 공개 예약·만료와 닫힌 뒤의 안내 문구를 한곳에서. */
-export function LinkPeriodSection({ shortCode }: { shortCode: string }) {
+export function LinkPeriodSection({
+  shortCode,
+  embedded = false,
+  onPeriodChange,
+}: {
+  shortCode: string;
+  embedded?: boolean;
+  onPeriodChange?: (period: { opensAt: string | null; expiresAt: string | null }) => void;
+}) {
   const t = useTranslations("stats.period");
   const tVisit = useTranslations("stats.visit");
   const tEdit = useTranslations("edit");
@@ -37,6 +46,7 @@ export function LinkPeriodSection({ shortCode }: { shortCode: string }) {
   const [message, setMessage] = useState("");
   const [error, setError] = useState<"scheduleInPast" | "expiryBeforeOpen" | null>(null);
   const [saving, setSaving] = useState(false);
+  const report = useLatest(onPeriodChange);
 
   useEffect(() => {
     let active = true;
@@ -51,12 +61,13 @@ export function LinkPeriodSection({ shortCode }: { shortCode: string }) {
         setSchedule({ on: Boolean(opensAt), local: opensAt ? toLocalInput(opensAt) : "" });
         setExpiry({ on: Boolean(expiresAt), local: expiresAt ? toLocalInput(expiresAt) : "" });
         setMessage(detail.expiredMessage ?? "");
+        report.current?.({ opensAt, expiresAt });
       })
       .catch(() => active && setLoadFailed(true));
     return () => {
       active = false;
     };
-  }, [shortCode]);
+  }, [shortCode, report]);
 
   const scheduleDirty =
     loaded != null &&
@@ -104,6 +115,7 @@ export function LinkPeriodSection({ shortCode }: { shortCode: string }) {
       setSchedule({ on: Boolean(nextOpensAt), local: nextOpensAt ? toLocalInput(nextOpensAt) : "" });
       setExpiry({ on: Boolean(nextExpiresAt), local: nextExpiresAt ? toLocalInput(nextExpiresAt) : "" });
       void invalidateLinks();
+      onPeriodChange?.({ opensAt: nextOpensAt, expiresAt: nextExpiresAt });
       toast(tVisit("saved"), "success");
     } catch (e) {
       toast(toMessage(e, tVisit("failed")), "error");
@@ -116,10 +128,12 @@ export function LinkPeriodSection({ shortCode }: { shortCode: string }) {
   const disabled = loading || loadFailed || saving;
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card-flat dark:border-slate-800 dark:bg-slate-900">
-      <h2 className="text-[15px] font-semibold tracking-headline text-slate-900 dark:text-slate-100">{t("title")}</h2>
+    <section className={embedded ? undefined : "rounded-2xl border border-slate-200 bg-white p-5 shadow-card-flat dark:border-slate-800 dark:bg-slate-900"}>
+      {!embedded && (
+        <h2 className="text-[15px] font-semibold tracking-headline text-slate-900 dark:text-slate-100">{t("title")}</h2>
+      )}
 
-      <div className="mt-3 flex items-start justify-between gap-4">
+      <div className={`${embedded ? "" : "mt-3 "}flex items-start justify-between gap-4`}>
         <div className="min-w-0">
           <p id={scheduleId} className="text-[13px] font-medium text-slate-900 dark:text-slate-100">
             {tVisit("schedule")}

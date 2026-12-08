@@ -29,7 +29,8 @@ export const CLIENT_MESSAGE_SCOPES = {
   ],
   "links/ctas": ["ctaLibrary", "errors"],
   "links/dashboard": [
-    "composer", "dashboard", "edit", "errors", "linkSheet", "linkState", "tags",
+    "composer", "dashboard", "edit", "errors", "linkSheet", "linkState", "stats.destinations", "stats.period",
+    "stats.protection", "stats.visit", "tags",
   ],
   "links/demo": ["demo", "edit", "errors", "linkState", "publicStats", "stats", "tags"],
   "links/events": [

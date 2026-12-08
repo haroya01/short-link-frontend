@@ -1,4 +1,4 @@
-import type { MyLinksPage, MyLink } from "@/types";
+import type { DestinationSummary, MyLinksPage, MyLink } from "@/types";
 import { buildDemoLinkStats } from "@/lib/demo-data";
 import { mockApproveAllFollowRequests } from "@/modules/notifications/api/follow-requests";
 import { MOCK_VIEWER_AUTHOR } from "@/modules/blog/api/_mocks";
@@ -18,6 +18,33 @@ let mockFavoriteCodes = ["saved-74", "spr1ng", "d0cs"];
 type MockSplash = { enabled: boolean; message: string | null; seconds: number; ctaId: number | null };
 const MOCK_SPLASH_OFF: MockSplash = { enabled: false, message: null, seconds: 3, ctaId: null };
 const mockVisitOptions = new Map<string, { openInBrowser: boolean; splash: MockSplash; opensAt: string | null }>();
+
+type MockLinkSettings = {
+  passwordProtected: boolean;
+  maxViews: number | null;
+  expiresAt: string | null;
+  expiredMessage: string | null;
+  destinations: DestinationSummary[];
+  blockedCountries: string;
+};
+const mockLinkSettings = new Map<string, MockLinkSettings>();
+let mockDestinationSeq = 0;
+
+function mockSettingsOf(code: string): MockLinkSettings {
+  let settings = mockLinkSettings.get(code);
+  if (!settings) {
+    settings = {
+      passwordProtected: false,
+      maxViews: null,
+      expiresAt: null,
+      expiredMessage: null,
+      destinations: [],
+      blockedCountries: "",
+    };
+    mockLinkSettings.set(code, settings);
+  }
+  return settings;
+}
 
 const MOCK_UPLOADED_AVATAR = "https://i.pravatar.cc/120?img=32";
 
@@ -84,7 +111,11 @@ export function mockLinksResponse(path: string, method: string, body?: unknown):
   if (verb === "POST" && p === "/api/v1/links") {
     const host = process.env.NEXT_PUBLIC_KURL_HOST ?? "kurl.me";
     const code = (++mockShortenSeq).toString(36).padStart(4, "0");
-    const password = (body as { password?: string } | undefined)?.password;
+    const created = (body ?? {}) as { password?: string; expiresAt?: string };
+    const password = created.password;
+    const settings = mockSettingsOf(code);
+    settings.passwordProtected = Boolean(password?.trim());
+    settings.expiresAt = created.expiresAt ?? null;
     return {
       shortCode: code,
       shortUrl: `https://${host}/${code}`,
@@ -132,6 +163,67 @@ export function mockLinksResponse(path: string, method: string, body?: unknown):
     mockVisitOptions.set(code, next);
     return { shortCode: code, ...next };
   }
+  const settingsMatch = /^\/api\/v1\/links\/([^/]+)\/(protection|destinations|blocked-countries)(?:\/(\d+))?$/.exec(p);
+  if (settingsMatch) {
+    const [, code, kind, id] = settingsMatch;
+    const settings = mockSettingsOf(code);
+    if (kind === "protection" && verb === "PATCH") {
+      const patch = (body ?? {}) as { password?: string | null; maxViews?: number | null };
+      if (patch.password != null) settings.passwordProtected = patch.password.length > 0;
+      if (patch.maxViews !== undefined) settings.maxViews = patch.maxViews;
+      return { shortCode: code, passwordProtected: settings.passwordProtected, maxViews: settings.maxViews, viewCount: 0 };
+    }
+    if (kind === "blocked-countries") {
+      if (verb === "PUT") settings.blockedCountries = (body as { codes?: string } | undefined)?.codes ?? "";
+      if (verb === "GET" || verb === "PUT") return { codes: settings.blockedCountries };
+    }
+    if (kind === "destinations") {
+      if (verb === "GET" && !id) return settings.destinations;
+      if (verb === "POST" && !id) {
+        const added: DestinationSummary = {
+          label: null,
+          countryCode: null,
+          deviceClass: null,
+          os: null,
+          ...(body as { url: string; weight: number }),
+          id: ++mockDestinationSeq,
+          enabled: true,
+          createdAt: new Date().toISOString(),
+        };
+        settings.destinations = [...settings.destinations, added];
+        return added;
+      }
+      const index = settings.destinations.findIndex((d) => d.id === Number(id));
+      if (index >= 0 && verb === "PATCH") {
+        const next = { ...settings.destinations[index], ...(body as Partial<DestinationSummary>) };
+        settings.destinations = settings.destinations.map((d, i) => (i === index ? next : d));
+        return next;
+      }
+      if (index >= 0 && verb === "DELETE") {
+        settings.destinations = settings.destinations.filter((_, i) => i !== index);
+        return null;
+      }
+    }
+  }
+  const editMatch = /^\/api\/v1\/links\/([^/]+)$/.exec(p);
+  if (verb === "PATCH" && editMatch && editMatch[1] !== "me") {
+    const code = editMatch[1];
+    const settings = mockSettingsOf(code);
+    const patch = (body ?? {}) as { clearExpiresAt?: boolean; expiresAt?: string | null; expiredMessage?: string };
+    if (patch.clearExpiresAt) settings.expiresAt = null;
+    else if (patch.expiresAt) settings.expiresAt = patch.expiresAt;
+    if (patch.expiredMessage !== undefined) settings.expiredMessage = patch.expiredMessage || null;
+    return {
+      shortCode: code,
+      shortUrl: `https://${process.env.NEXT_PUBLIC_KURL_HOST ?? "kurl.me"}/${code}`,
+      originalUrl: "https://blog.example.com/2026/08/spring-sale-landing",
+      createdAt: "2026-08-01T09:00:00Z",
+      expiresAt: settings.expiresAt,
+      clickCount: 0,
+      tags: [],
+      clicksLast7d: [0, 0, 0, 0, 0, 0, 0],
+    };
+  }
   if (verb !== "GET") return undefined;
 
   switch (p) {
@@ -175,20 +267,20 @@ export function mockLinksResponse(path: string, method: string, body?: unknown):
     return {
       shortCode: code,
       originalUrl: "https://blog.example.com/2026/08/spring-sale-landing",
-      expiresAt: null,
+      expiresAt: mockLinkSettings.get(code)?.expiresAt ?? null,
       ogTitle: null,
       ogDescription: null,
       ogImage: null,
       ogTitleOverride: null,
       ogDescriptionOverride: null,
       ogImageOverride: null,
-      passwordProtected: false,
-      maxViews: null,
+      passwordProtected: mockLinkSettings.get(code)?.passwordProtected ?? false,
+      maxViews: mockLinkSettings.get(code)?.maxViews ?? null,
       viewCount: 1284,
       statsPublic: false,
       tags: ["promo"],
       note: null,
-      expiredMessage: null,
+      expiredMessage: mockLinkSettings.get(code)?.expiredMessage ?? null,
       openInBrowser: mockVisitOptions.get(code)?.openInBrowser ?? false,
       splash: mockVisitOptions.get(code)?.splash ?? MOCK_SPLASH_OFF,
       opensAt: mockVisitOptions.get(code)?.opensAt ?? null,

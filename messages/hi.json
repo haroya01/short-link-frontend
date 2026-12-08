@@ -1286,7 +1286,14 @@
     "anonymousExpirySignup": "अपने आँकड़े रखने के लिए साइन इन करें",
     "liveWaiting": "पहले क्लिक का इंतज़ार",
     "liveCount": "{count} क्लिक",
-    "liveBots": "{count} स्वचालित"
+    "liveBots": "{count} स्वचालित",
+    "settings": {
+      "password": "पासवर्ड",
+      "period": "सक्रिय अवधि",
+      "destinations": "गंतव्य बाँटें",
+      "blocked": "देश ब्लॉकिंग",
+      "periodOn": "सक्रिय अवधि सेट है"
+    }
   },
   "login": {
     "title": "साइन इन करें",

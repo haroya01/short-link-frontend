@@ -13,6 +13,8 @@ type Props = {
   maxViews: number | null;
   busy: boolean;
   loadingDetail: boolean;
+  passwordOnly?: boolean;
+  onEnter?: () => void;
   onPasswordChange: (v: string) => void;
   onRemovePasswordChange: (v: boolean) => void;
   onMaxViewsChange: (v: string) => void;
@@ -28,22 +30,30 @@ export function ProtectionSection({
   maxViews,
   busy,
   loadingDetail,
+  passwordOnly = false,
+  onEnter,
   onPasswordChange,
   onRemovePasswordChange,
   onMaxViewsChange,
   t,
 }: Props) {
   return (
-    <div className="space-y-3">
+    <div className={passwordOnly ? "min-w-0 flex-1 sm:max-w-sm" : "space-y-3"}>
       <div className="space-y-1">
-        <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-          {t("protection.passwordLabel")}
-        </span>
+        {!passwordOnly && (
+          <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+            {t("protection.passwordLabel")}
+          </span>
+        )}
         <PasswordInput
+          aria-label={passwordOnly ? t("protection.passwordLabel") : undefined}
           value={password}
           onChange={(e) => {
             onPasswordChange(e.target.value);
             if (e.target.value) onRemovePasswordChange(false);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.nativeEvent.isComposing) onEnter?.();
           }}
           placeholder={
             passwordProtected ? t("protection.passwordSetHint") : t("protection.passwordPlaceholder")
@@ -67,25 +77,27 @@ export function ProtectionSection({
           </label>
         )}
       </div>
-      <label className="block space-y-1">
-        <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-          {t("protection.maxViewsLabel")}
-        </span>
-        <Input
-          type="number"
-          inputMode="numeric"
-          min={1}
-          value={maxViewsInput}
-          onChange={(e) => onMaxViewsChange(e.target.value)}
-          placeholder={t("protection.maxViewsPlaceholder")}
-          disabled={busy || loadingDetail}
-        />
-        {maxViews != null && (
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            {t("protection.viewCountHint", { current: viewCount, max: maxViews })}
-          </p>
-        )}
-      </label>
+      {!passwordOnly && (
+        <label className="block space-y-1">
+          <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+            {t("protection.maxViewsLabel")}
+          </span>
+          <Input
+            type="number"
+            inputMode="numeric"
+            min={1}
+            value={maxViewsInput}
+            onChange={(e) => onMaxViewsChange(e.target.value)}
+            placeholder={t("protection.maxViewsPlaceholder")}
+            disabled={busy || loadingDetail}
+          />
+          {maxViews != null && (
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              {t("protection.viewCountHint", { current: viewCount, max: maxViews })}
+            </p>
+          )}
+        </label>
+      )}
     </div>
   );
 }

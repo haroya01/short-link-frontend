@@ -1286,7 +1286,14 @@
     "anonymousExpirySignup": "Đăng nhập để giữ thống kê của bạn",
     "liveWaiting": "Đang chờ lượt nhấp đầu tiên",
     "liveCount": "{count} lượt nhấp",
-    "liveBots": "{count} truy cập tự động"
+    "liveBots": "{count} truy cập tự động",
+    "settings": {
+      "password": "Mật khẩu",
+      "period": "Thời gian hoạt động",
+      "destinations": "Chia điểm đến",
+      "blocked": "Chặn theo quốc gia",
+      "periodOn": "Thời gian hoạt động đã đặt"
+    }
   },
   "login": {
     "title": "Đăng nhập",

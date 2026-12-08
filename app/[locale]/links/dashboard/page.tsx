@@ -24,6 +24,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { LinksTable, type LiveBump } from "@/components/links/table";
 import { MobileComposer } from "@/components/links/mobile-composer";
+import { ResultSettings } from "@/components/links/shorten/result-settings";
 import { ShortenPanel, type ShortenedEntry } from "@/components/links/shorten/shorten-panel";
 import { useSharedUrl } from "@/lib/use-shared-url";
 import { BulkImportDialog } from "@/components/links/bulk-import-dialog";
@@ -204,6 +205,7 @@ export default function DashboardPage() {
           onResultsChange={setMade}
           initialUrl={sharedUrl ?? undefined}
           onCreated={() => void invalidateLinks()}
+          Settings={ResultSettings}
         />
       </div>
 
