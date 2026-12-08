@@ -18,6 +18,7 @@ import { useApiErrorMessage } from "@/lib/error-messages";
 import { cn, countryFlag } from "@/lib/utils";
 import { Select } from "@/components/ui/select";
 import { CountryCombobox, PICKER_SIZE } from "@/components/links/country-combobox";
+import { useLatest } from "@/hooks/use-latest";
 import type { DestinationClick, DestinationSummary } from "@/types";
 
 /**
@@ -29,10 +30,14 @@ export function LinkDestinationsSection({
   shortCode,
   destinationClicks,
   onChanged,
+  embedded = false,
+  onCountChange,
 }: {
   shortCode: string;
   destinationClicks: DestinationClick[];
   onChanged: () => void;
+  embedded?: boolean;
+  onCountChange?: (count: number) => void;
 }) {
   const t = useTranslations("stats.destinations");
   const [confirm, confirmDialog] = useConfirm();
@@ -46,12 +51,15 @@ export function LinkDestinationsSection({
   const [deviceClass, setDeviceClass] = useState("");
   const [os, setOs] = useState("");
   const [busy, setBusy] = useState(false);
+  const report = useLatest(onCountChange);
 
   useEffect(() => {
     let cancelled = false;
     listDestinations(shortCode)
       .then((res) => {
-        if (!cancelled) setItems(res);
+        if (cancelled) return;
+        setItems(res);
+        report.current?.(res.length);
       })
       .catch(() => {
         if (!cancelled) setItems([]);
@@ -59,12 +67,13 @@ export function LinkDestinationsSection({
     return () => {
       cancelled = true;
     };
-  }, [shortCode]);
+  }, [shortCode, report]);
 
   async function refresh() {
     try {
       const res = await listDestinations(shortCode);
       setItems(res);
+      onCountChange?.(res.length);
       onChanged();
     } catch {
       // soft fail
@@ -128,10 +137,12 @@ export function LinkDestinationsSection({
   const split = abSplit(items ?? [], clicksByDestId);
 
   return (
-    <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-card-flat">
+    <section className={embedded ? undefined : "rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-card-flat"}>
       <div className="mb-3">
-        <h2 className="text-[15px] font-semibold tracking-headline text-slate-900 dark:text-slate-100">{t("title")}</h2>
-        <p className="mt-1 text-[12px] leading-relaxed text-slate-500 dark:text-slate-400">{t("description")}</p>
+        {!embedded && (
+          <h2 className="text-[15px] font-semibold tracking-headline text-slate-900 dark:text-slate-100">{t("title")}</h2>
+        )}
+        <p className={`${embedded ? "" : "mt-1 "}text-[12px] leading-relaxed text-slate-500 dark:text-slate-400`}>{t("description")}</p>
       </div>
 
       <form onSubmit={handleAdd} className="grid gap-2 sm:grid-cols-[1fr_100px_120px] sm:items-start">
@@ -205,6 +216,7 @@ export function LinkDestinationsSection({
               countryCode={d.countryCode}
               deviceClass={d.deviceClass}
               os={d.os}
+              hideClicks={embedded}
               onToggle={() => patch(d.id, { enabled: !d.enabled })}
               onWeightChange={(next) => patch(d.id, { weight: next })}
               onCountryChange={(next) => patch(d.id, { countryCode: next })}
@@ -265,6 +277,7 @@ function DestinationRow({
   deviceClass,
   os,
   isControl,
+  hideClicks,
   onToggle,
   onWeightChange,
   onCountryChange,
@@ -284,6 +297,7 @@ function DestinationRow({
   deviceClass?: string | null;
   os?: string | null;
   isControl?: boolean;
+  hideClicks?: boolean;
   onToggle?: () => void;
   onWeightChange?: (n: number) => void;
   onCountryChange?: (next: string | null) => void;
@@ -335,7 +349,7 @@ function DestinationRow({
             {t("disabled")}
           </span>
         )}
-        <ShareReadout count={count} pct={pct} share={share} />
+        {!hideClicks && <ShareReadout count={count} pct={pct} share={share} />}
       </div>
       {url && (
         <code
@@ -345,12 +359,14 @@ function DestinationRow({
           {url}
         </code>
       )}
-      <div className="mt-1.5 h-1 w-full overflow-hidden rounded bg-slate-100 dark:bg-slate-800">
-        <div
-          className="h-full bg-slate-900 dark:bg-slate-100"
-          style={{ width: `${Math.min(100, pct)}%` }}
-        />
-      </div>
+      {!hideClicks && (
+        <div className="mt-1.5 h-1 w-full overflow-hidden rounded bg-slate-100 dark:bg-slate-800">
+          <div
+            className="h-full bg-slate-900 dark:bg-slate-100"
+            style={{ width: `${Math.min(100, pct)}%` }}
+          />
+        </div>
+      )}
       {!isControl && (onToggle || onWeightChange || onDelete) && (
         <div className="mt-2 flex flex-wrap items-center gap-2">
           {onWeightChange && weight != null && (
@@ -457,7 +473,15 @@ const OS_OPTIONS = ["ios", "android", "windows", "macos", "linux"] as const;
  * shows it as removable chips, and adds via the same {@link CountrySelect} as destinations. Each
  * change persists immediately (PUT /blocked-countries) and adopts the backend-normalized value.
  */
-export function LinkBlockedCountriesSection({ shortCode }: { shortCode: string }) {
+export function LinkBlockedCountriesSection({
+  shortCode,
+  embedded = false,
+  onCountChange,
+}: {
+  shortCode: string;
+  embedded?: boolean;
+  onCountChange?: (count: number) => void;
+}) {
   const t = useTranslations("stats.destinations");
   const tCommon = useTranslations("common");
   const { toast } = useToast();
@@ -468,19 +492,25 @@ export function LinkBlockedCountriesSection({ shortCode }: { shortCode: string }
   const [busy, setBusy] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const report = useLatest(onCountChange);
 
   useEffect(() => {
     let active = true;
     setLoading(true);
     setLoadFailed(false);
     getBlockedCountries(shortCode)
-      .then((csv) => active && setCodes(csv ? csv.split(",").filter(Boolean) : []))
+      .then((csv) => {
+        if (!active) return;
+        const loaded = csv ? csv.split(",").filter(Boolean) : [];
+        setCodes(loaded);
+        report.current?.(loaded.length);
+      })
       .catch(() => active && setLoadFailed(true))
       .finally(() => active && setLoading(false));
     return () => {
       active = false;
     };
-  }, [shortCode, attempt]);
+  }, [shortCode, attempt, report]);
 
   async function persist(next: string[]) {
     setBusy(true);
@@ -488,7 +518,9 @@ export function LinkBlockedCountriesSection({ shortCode }: { shortCode: string }
     setCodes(next); // optimistic
     try {
       const stored = await setBlockedCountries(shortCode, next.join(","));
-      setCodes(stored ? stored.split(",").filter(Boolean) : []);
+      const saved = stored ? stored.split(",").filter(Boolean) : [];
+      setCodes(saved);
+      onCountChange?.(saved.length);
     } catch (e) {
       setCodes(prev);
       toast(toMessage(e, t("blockedFailed")), "error");
@@ -505,12 +537,14 @@ export function LinkBlockedCountriesSection({ shortCode }: { shortCode: string }
   }
 
   return (
-    <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-card-flat dark:border-slate-800 dark:bg-slate-900">
-      <div className="mb-3">
-        <h2 className="text-[15px] font-semibold tracking-headline text-slate-900 dark:text-slate-100">
-          {t("blockedTitle")}
-        </h2>
-      </div>
+    <section className={embedded ? undefined : "rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-card-flat dark:border-slate-800 dark:bg-slate-900"}>
+      {!embedded && (
+        <div className="mb-3">
+          <h2 className="text-[15px] font-semibold tracking-headline text-slate-900 dark:text-slate-100">
+            {t("blockedTitle")}
+          </h2>
+        </div>
+      )}
 
       <div className="flex items-center gap-2">
         <CountryCombobox value={pick} onChange={add} disabled={busy || loading || loadFailed} />

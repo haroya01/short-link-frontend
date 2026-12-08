@@ -1286,7 +1286,14 @@
     "anonymousExpirySignup": "ログインして統計を保存",
     "liveWaiting": "最初のクリックを待っています",
     "liveCount": "クリック {count}",
-    "liveBots": "自動アクセス {count}"
+    "liveBots": "自動アクセス {count}",
+    "settings": {
+      "password": "パスワード",
+      "period": "公開期間",
+      "destinations": "リンク先の振り分け",
+      "blocked": "国別ブロック",
+      "periodOn": "公開期間 設定済み"
+    }
   },
   "login": {
     "title": "ログイン",

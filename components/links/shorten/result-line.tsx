@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Lock } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { CopyButton } from "@/components/common/copy-button";
@@ -19,6 +19,7 @@ type Props = {
   passwordRequested?: boolean;
   /** 영수증 스택에서 몇 번째 줄인가 — 등장 계단(70ms)의 기준. */
   enterIndex?: number;
+  settings?: ReactNode;
 };
 
 /** 속삭임 행의 텍스트 링크 문법 — 본문 링크 밑줄(§10)과 같은 결. */
@@ -36,6 +37,7 @@ export function ResultLine({
   authenticated,
   passwordRequested = false,
   enterIndex = 0,
+  settings,
 }: Props) {
   const t = useTranslations("result");
   const display = result.shortUrl.replace(/^https?:\/\//, "");
@@ -85,10 +87,12 @@ export function ResultLine({
           {truncateMiddle(originalUrl, 48)}
         </span>
         {result.passwordProtected ? (
-          <span className="inline-flex items-center gap-1 font-medium text-slate-900 dark:text-slate-100">
-            <Lock aria-hidden className="h-3.5 w-3.5" />
-            {t("passwordProtected")}
-          </span>
+          !settings && (
+            <span className="inline-flex items-center gap-1 font-medium text-slate-900 dark:text-slate-100">
+              <Lock aria-hidden className="h-3.5 w-3.5" />
+              {t("passwordProtected")}
+            </span>
+          )
         ) : (
           passwordRequested && (
             <span role="status" className="font-medium text-red-600 dark:text-red-400">
@@ -116,6 +120,8 @@ export function ResultLine({
           </span>
         )}
       </div>
+
+      {settings}
 
       {!authenticated && result.claimToken && (
         <div className="sweep-after mt-3" style={{ ["--after" as string]: "380ms" } as React.CSSProperties}>

@@ -1286,7 +1286,14 @@
     "anonymousExpirySignup": "Sign in to keep your stats",
     "liveWaiting": "Waiting for the first click",
     "liveCount": "{count, plural, one {# click} other {# clicks}}",
-    "liveBots": "{count} automated"
+    "liveBots": "{count} automated",
+    "settings": {
+      "password": "Password",
+      "period": "Active period",
+      "destinations": "Split destinations",
+      "blocked": "Country blocking",
+      "periodOn": "Active period set"
+    }
   },
   "login": {
     "title": "Sign in",

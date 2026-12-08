@@ -1286,7 +1286,14 @@
     "anonymousExpirySignup": "로그인하고 통계 보관하기",
     "liveWaiting": "첫 클릭을 기다리는 중",
     "liveCount": "클릭 {count}",
-    "liveBots": "자동 접속 {count}"
+    "liveBots": "자동 접속 {count}",
+    "settings": {
+      "password": "비밀번호",
+      "period": "기간",
+      "destinations": "목적지 나누기",
+      "blocked": "국가 차단",
+      "periodOn": "기간 설정됨"
+    }
   },
   "login": {
     "title": "로그인",

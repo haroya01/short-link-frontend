@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/toast";
 import { useApiErrorMessage } from "@/lib/error-messages";
 import { getLinkDetail, setLinkProtection } from "@/lib/api/links";
+import { useLatest } from "@/hooks/use-latest";
 
 /**
  * 통계 설정 탭의 자립형 보호(비밀번호·최대 조회수) 섹션. 폼 UI 는 편집 다이얼로그의
@@ -14,7 +15,15 @@ import { getLinkDetail, setLinkProtection } from "@/lib/api/links";
  * 배관만 이 래퍼가 진다 — 보호가 편집 다이얼로그에만 있어 "설정 탭에서 사라졌다"고
  * 읽히던 문제의 처방(설정 탭 = 이 링크의 모든 설정이라는 기대).
  */
-export function LinkProtectionSection({ shortCode }: { shortCode: string }) {
+export function LinkProtectionSection({
+  shortCode,
+  embedded = false,
+  onProtectedChange,
+}: {
+  shortCode: string;
+  embedded?: boolean;
+  onProtectedChange?: (passwordProtected: boolean) => void;
+}) {
   const t = useTranslations("edit");
   const tSection = useTranslations("stats.protection");
   const { toast } = useToast();
@@ -28,6 +37,7 @@ export function LinkProtectionSection({ shortCode }: { shortCode: string }) {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
+  const report = useLatest(onProtectedChange);
 
   useEffect(() => {
     let active = true;
@@ -40,13 +50,14 @@ export function LinkProtectionSection({ shortCode }: { shortCode: string }) {
         setMaxViews(detail.maxViews ?? null);
         setMaxViewsInput(detail.maxViews != null ? String(detail.maxViews) : "");
         setViewCount(detail.viewCount ?? 0);
+        report.current?.(Boolean(detail.passwordProtected));
       })
       .catch(() => active && setLoadFailed(true))
       .finally(() => active && setLoading(false));
     return () => {
       active = false;
     };
-  }, [shortCode]);
+  }, [shortCode, report]);
 
   async function save() {
     const trimmedMax = maxViewsInput.trim();
@@ -76,6 +87,7 @@ export function LinkProtectionSection({ shortCode }: { shortCode: string }) {
       setMaxViewsInput(saved.maxViews != null ? String(saved.maxViews) : "");
       setPassword("");
       setRemovePassword(false);
+      onProtectedChange?.(saved.passwordProtected);
       toast(tSection("saved"), "success");
     } catch (e) {
       toast(toMessage(e, tSection("failed")), "error");
@@ -85,13 +97,17 @@ export function LinkProtectionSection({ shortCode }: { shortCode: string }) {
   }
 
   return (
-    <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-card-flat">
-      <div className="mb-3">
-        <h2 className="text-[15px] font-semibold tracking-headline text-slate-900 dark:text-slate-100">
-          {tSection("title")}
-        </h2>
-      </div>
+    <section className={embedded ? "flex flex-wrap items-start gap-x-3 gap-y-2" : "rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-card-flat"}>
+      {!embedded && (
+        <div className="mb-3">
+          <h2 className="text-[15px] font-semibold tracking-headline text-slate-900 dark:text-slate-100">
+            {tSection("title")}
+          </h2>
+        </div>
+      )}
       <ProtectionSection
+        passwordOnly={embedded}
+        onEnter={embedded && !busy && !loading && !loadFailed ? () => void save() : undefined}
         password={password}
         removePassword={removePassword}
         passwordProtected={passwordProtected}
@@ -105,7 +121,7 @@ export function LinkProtectionSection({ shortCode }: { shortCode: string }) {
         onMaxViewsChange={setMaxViewsInput}
         t={t}
       />
-      <div className="mt-4 flex items-center justify-end gap-3">
+      <div className={embedded ? "flex h-11 items-center gap-3" : "mt-4 flex items-center justify-end gap-3"}>
         {loadFailed && (
           <p role="alert" className="mr-auto text-[12px] text-red-600 dark:text-red-400">{tSection("loadFailed")}</p>
         )}
