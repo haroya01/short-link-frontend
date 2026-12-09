@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { MessagesScope } from "@/i18n/messages-scope";
 import { IOS_APP_ID } from "@/lib/app-store";
 import { BlogChrome } from "./blog-chrome";
 
-export const metadata: Metadata = { itunes: { appId: IOS_APP_ID.blog }, openGraph: { siteName: "kurl" } };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "publicFeed" });
+  const description = t("metaDescription");
+  return { itunes: { appId: IOS_APP_ID.blog }, description, openGraph: { siteName: "kurl", description } };
+}
 
 /**
  * 블로그 세그먼트의 서버 레이아웃 — 블로그 클라이언트 컴포넌트가 쓰는 메시지 스코프를 싣고,

@@ -55,9 +55,9 @@ export async function feedMetadata(locale: string): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: "publicFeed" });
   const url = `${BLOG_URL}/${locale}`;
   const description = t("metaDescription");
-  const ogTitle = `${t("mastheadTagline")} · kurl`;
+  const title = `kurl · ${t("tagline")}`;
   return {
-    title: "kurl",
+    title,
     description,
     alternates: {
       canonical: url,
@@ -73,11 +73,11 @@ export async function feedMetadata(locale: string): Promise<Metadata> {
       type: "website",
       url,
       siteName: "kurl",
-      title: ogTitle,
+      title,
       description,
       locale: OG_LOCALE[locale] ?? "en_US",
     },
-    twitter: { card: "summary_large_image", title: ogTitle, description },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
