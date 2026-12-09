@@ -3,7 +3,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { BarChart3 } from "lucide-react";
 
-const auth = vi.hoisted(() => ({ authenticated: false, signInWithGoogle: vi.fn() }));
+const auth = vi.hoisted(() => ({ authenticated: false, ready: true, signInWithGoogle: vi.fn() }));
 
 vi.mock("next-intl", () => ({
   useTranslations: (ns: string) =>
@@ -22,6 +22,7 @@ beforeEach(() => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   vi.stubGlobal("matchMedia", (media: string) => ({ matches: false, media, addEventListener() {}, removeEventListener() {} }));
   auth.authenticated = false;
+  auth.ready = true;
   auth.signInWithGoogle.mockReset();
   container = document.createElement("div");
   document.body.appendChild(container);
@@ -81,6 +82,36 @@ describe("the one sign-in sheet", () => {
     await act(async () => root.render(createElement(LoginPromptHost)));
     await ask("follow");
     expect(sheet()).toBeNull();
+  });
+
+  it("waits until the session is known, then asks only someone who is signed out", async () => {
+    auth.ready = false;
+    await act(async () => root.render(createElement(LoginPromptHost)));
+    await ask("reply");
+    expect(sheet()).toBeNull();
+
+    auth.ready = true;
+    await act(async () => root.render(createElement(LoginPromptHost)));
+    expect(sheet()?.querySelector("h2")?.textContent).toBe("loginPrompt.reply");
+  });
+
+  it("carries out an early tap once the person turns out to be signed in, without ever asking", async () => {
+    auth.ready = false;
+    const then = vi.fn();
+    await act(async () => root.render(createElement(LoginPromptHost)));
+    await act(async () => askToSignIn("reply", undefined, then));
+    expect(sheet()).toBeNull();
+    expect(then).not.toHaveBeenCalled();
+
+    auth.ready = true;
+    auth.authenticated = true;
+    await act(async () => root.render(createElement(LoginPromptHost)));
+    await settle();
+    expect(sheet()).toBeNull();
+    expect(then).toHaveBeenCalledTimes(1);
+
+    await act(async () => root.render(createElement(LoginPromptHost)));
+    expect(then).toHaveBeenCalledTimes(1);
   });
 
   it("a sign-in-only page shows one line and a button that opens the sheet with the same line", async () => {

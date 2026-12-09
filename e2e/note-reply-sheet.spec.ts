@@ -70,3 +70,39 @@ test("a thread closed to the reader closes its reply icons too, before anything 
   await expect(replyButton(page, 70)).toHaveAttribute("title", "작성자가 멘션한 사람만 답글을 달 수 있어요");
   await expect(page.getByTestId("note-reply-prompt")).toHaveCount(0);
 });
+
+test.describe("a tap before the session is known", () => {
+  test.describe.configure({ retries: 0 });
+
+  type Watched = Window & { __dialogs: string[] };
+
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      const w = window as Window & { __dialogs: string[] };
+      w.__dialogs = [];
+      new MutationObserver(() => {
+        for (const dialog of document.querySelectorAll('[role="dialog"]')) {
+          const name = dialog.getAttribute("data-testid") ?? "other";
+          if (!w.__dialogs.includes(name)) w.__dialogs.push(name);
+        }
+      }).observe(document, { childList: true, subtree: true });
+    });
+    await page.goto("/ko/blog");
+    await page.locator('article[data-note-id="3"]').first().waitFor({ state: "visible", timeout: 30_000 });
+  });
+
+  test("the reply icon tapped the moment the note shows opens the reply sheet, never a sign-in sheet", async ({ page }) => {
+    await replyButton(page, 3).evaluate((button) => (button as HTMLButtonElement).click());
+    await expect(sheet(page).getByRole("heading", { name: "답글" })).toBeVisible();
+    await expect(sheet(page).getByTestId("note-reply-target")).toContainText("오늘 쓴 글의 씨앗");
+    expect(await page.evaluate(() => (window as Watched).__dialogs)).toEqual(["note-reply-dialog"]);
+  });
+
+  test("a like tapped the moment the note shows never brings up a sign-in sheet", async ({ page }) => {
+    const like = page.locator('article[data-note-id="3"]').first().locator("button[aria-pressed]").first();
+    await like.evaluate((button) => (button as HTMLButtonElement).click());
+    await expect(page.getByRole("button", { name: "계정", exact: true })).toBeVisible();
+    await page.waitForTimeout(400);
+    expect(await page.evaluate(() => (window as Watched).__dialogs)).toEqual([]);
+  });
+});
