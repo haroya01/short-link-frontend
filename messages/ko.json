@@ -788,7 +788,7 @@
     "linkClicks": "클릭",
     "linkTopCountry": "상위 국가",
     "linkTopDevice": "상위 기기",
-    "linkFullStats": "kurl에서 전체 통계 보기",
+    "linkFullStats": "kurl 링크에서 전체 통계 보기",
     "reportDetail": "세부 내용 (선택)",
     "reasons": {
       "SPAM": "스팸·광고",

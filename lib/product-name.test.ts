@@ -61,6 +61,7 @@ describe("product names", () => {
       nav: { apps: { blogLabel: string; linksLabel: string } };
       more: { apps: { blog: string; links: string } };
       settings: { apiKeys: { usageBlog: string; usageLinks: string } };
+      publicPost: { linkFullStats: string };
     };
     const links = LINKS_NAME[locale];
     expect(messages.nav.apps.blogLabel).toBe("kurl");
@@ -70,5 +71,6 @@ describe("product names", () => {
     expect(messages.more.apps.links).toContain(links);
     expect(messages.more.apps.blog).not.toContain(links);
     expect(messages.more.apps.blog).toContain("kurl");
+    expect(messages.publicPost.linkFullStats).toContain(links);
   });
 });
