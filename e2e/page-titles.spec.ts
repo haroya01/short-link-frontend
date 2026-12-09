@@ -38,7 +38,7 @@ const PUBLIC: [string, string][] = [
   ["/ko/learn", "숏링크 · URL 단축 · 링크 인 바이오 가이드 · kurl.me"],
   ["/ko/use/free-url-shortener", "무료 URL 단축과 클릭 통계 · kurl.me"],
   ["/ko/stats/e2eTitle/public", "/e2eTitle · 공개 통계 · kurl.me"],
-  ["/ko/blog", "kurl"],
+  ["/ko/blog", "kurl · 다른 서버와 이어지는 글과 노트"],
 ];
 
 test.describe("탭 제목", () => {

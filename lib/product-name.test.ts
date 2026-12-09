@@ -9,6 +9,14 @@ const ROOTS = ["app", "components", "hooks", "lib", "modules", "e2e", "i18n"];
 const SELF = path.join("lib", "product-name.test.ts");
 
 const LINKS_NAME = "kurl.me";
+const TAGLINE: Record<(typeof LOCALES)[number], string> = {
+  ko: "다른 서버와 이어지는 글과 노트",
+  en: "Posts & notes on the fediverse",
+  ja: "ほかのサーバーとつながる記事とノート",
+  vi: "Bài viết, ghi chú liên máy chủ",
+  hi: "फ़ेडिवर्स पर पोस्ट और नोट",
+};
+const CALLS_IT_A_BLOG = /블로그|\bblog\b|ブログ|ब्लॉग/i;
 
 type Catalog = { [key: string]: string | Catalog };
 
@@ -65,6 +73,13 @@ describe("product names", () => {
     expect(messages.more.apps.blog).toContain("kurl");
     expect(messages.publicPost.linkFullStats).toContain(LINKS_NAME);
     expect(messages.meta.title.startsWith(`${LINKS_NAME} · `)).toBe(true);
+  });
+
+  it.each(LOCALES)("%s introduces kurl by the same line as the store, and its search description no longer calls it a blog", (locale) => {
+    const { publicFeed } = catalog(locale) as { publicFeed: { tagline: string; metaDescription: string } };
+    expect(publicFeed.tagline).toBe(TAGLINE[locale]);
+    expect(publicFeed.metaDescription).not.toMatch(CALLS_IT_A_BLOG);
+    expect(publicFeed.metaDescription).toMatch(/Mastodon|마스토돈/);
   });
 
   it("the link tool's tab titles end in kurl.me", () => {
