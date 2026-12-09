@@ -17,6 +17,17 @@ const SIGNED_IN: [string, string][] = [
   ["/ko/stats/e2eTitle", "/e2eTitle · kurl.me"],
 ];
 
+const BLOG_SIGNED_IN: [string, string][] = [
+  ["/ko/blog/write", "내 글 · kurl"],
+  ["/ko/blog/settings", "설정 · kurl"],
+  ["/ko/blog/notifications", "알림 · kurl"],
+  ["/ko/blog/analytics", "분석 · kurl"],
+  ["/ko/blog/curation", "서재 · kurl"],
+  ["/ko/blog/follow-requests", "팔로우 요청 · kurl"],
+  ["/ko/blog/leads", "수집된 이메일 · kurl"],
+  ["/ko/blog/webhooks", "웹훅 · kurl"],
+];
+
 const PUBLIC: [string, string][] = [
   ["/ko", "kurl.me · URL 단축과 클릭 분석"],
   ["/ko/login", "로그인 · kurl.me"],
@@ -30,7 +41,7 @@ const PUBLIC: [string, string][] = [
 ];
 
 test.describe("탭 제목", () => {
-  for (const [path, title] of SIGNED_IN) {
+  for (const [path, title] of [...SIGNED_IN, ...BLOG_SIGNED_IN]) {
     test(`${path} 는 "${title}"`, async ({ page }) => {
       await signIn(page);
       await mockBackend(page, {});
