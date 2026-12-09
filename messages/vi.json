@@ -77,7 +77,7 @@
     "emptyBody": "Hãy là người xuất bản đầu tiên.",
     "emptyFollowingTitle": "Chưa có bài từ các tác giả bạn theo dõi",
     "emptyTagTitle": "Chưa có bài viết trong chủ đề này",
-    "topicsIntro": "Các chủ đề từ bài viết trên kurl log và những bài mới nhất.",
+    "topicsIntro": "Các chủ đề từ bài viết trên kurl và những bài mới nhất.",
     "topicsRecent": "Bài viết mới nhất",
     "searchPlaceholder": "Bài, ghi chú, thẻ, tác giả",
     "searchLabel": "Tìm kiếm",
@@ -1146,9 +1146,9 @@
     "write": "Viết",
     "apps": {
       "trigger": "Ứng dụng khác",
-      "linksLabel": "Liên kết",
+      "linksLabel": "kurl links",
       "linksHint": "Liên kết ngắn · QR · Chiến dịch · CTA · Thống kê",
-      "blogLabel": "Blog",
+      "blogLabel": "kurl",
       "blogHint": "Viết · Trang tác giả · Phân tích độc giả"
     },
     "links": "Liên kết",
@@ -3023,8 +3023,8 @@
     },
     "appsTitle": "Ứng dụng",
     "apps": {
-      "links": "Ứng dụng kurl.me",
-      "blog": "Ứng dụng kurl log"
+      "links": "Ứng dụng kurl links",
+      "blog": "Ứng dụng kurl"
     },
     "appsScanHint": "Quét mã QR bằng camera điện thoại để mở App Store",
     "accountTitle": "Tài khoản",
@@ -3547,8 +3547,8 @@
       "revokeConfirmBody": "Yêu cầu dùng khóa này sẽ bị từ chối ngay.",
       "loadError": "Không tải được khóa API.",
       "retry": "Thử lại",
-      "usageLinks": "Liên kết",
-      "usageBlog": "kurl log"
+      "usageLinks": "kurl links",
+      "usageBlog": "kurl"
     },
     "customDomains": {
       "title": "Tên miền tùy chỉnh",
@@ -3972,7 +3972,7 @@
     "subtitle": "Đăng nhập để viết tiếp bài viết, bản nháp và series của bạn.",
     "google": "Tiếp tục với Google",
     "browse": "Duyệt mà không đăng nhập",
-    "heading": "Đăng nhập kurl log",
+    "heading": "Đăng nhập kurl",
     "consent": "Khi tiếp tục, bạn đồng ý với <terms>Điều khoản dịch vụ</terms> và <privacy>Chính sách quyền riêng tư</privacy>."
   },
   "ctaLibrary": {

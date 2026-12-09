@@ -23,7 +23,7 @@ test("the composers ask in two words: 노트 쓰기 and 댓글 쓰기", async ({
 
 test("the topics page says what it holds instead of inviting a browse", async ({ page }) => {
   await page.goto("/ko/blog/tags");
-  await expect(page.getByText("kurl log 글에 붙은 주제와 최근 글이에요.", { exact: true })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("kurl 글에 붙은 주제와 최근 글이에요.", { exact: true })).toBeVisible({ timeout: 30_000 });
   await expect(page.locator("main")).not.toContainText("둘러보세요");
 });
 

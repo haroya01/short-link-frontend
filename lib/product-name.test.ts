@@ -1,0 +1,74 @@
+import fs from "fs";
+import path from "path";
+import { describe, expect, it } from "vitest";
+
+const LOCALES = ["ko", "en", "ja", "vi", "hi"] as const;
+const OLD_NAME = /kurl[\s._-]?(log(?![a-z])|ログ|लॉग)|컬로그/i;
+const ROOTS = ["app", "components", "hooks", "lib", "modules", "e2e", "i18n"];
+const SELF = path.join("lib", "product-name.test.ts");
+
+const LINKS_NAME: Record<(typeof LOCALES)[number], string> = {
+  ko: "kurl 링크",
+  en: "kurl links",
+  ja: "kurl リンク",
+  vi: "kurl links",
+  hi: "kurl लिंक",
+};
+
+type Catalog = { [key: string]: string | Catalog };
+
+function catalog(locale: string): Catalog {
+  return JSON.parse(fs.readFileSync(path.join("messages", `${locale}.json`), "utf8"));
+}
+
+function entries(node: Catalog, prefix = ""): [string, string][] {
+  return Object.entries(node).flatMap(([key, value]) =>
+    typeof value === "string" ? [[`${prefix}${key}`, value] as [string, string]] : entries(value, `${prefix}${key}.`),
+  );
+}
+
+function filesUnder(dir: string): string[] {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const file = path.join(dir, entry.name);
+    if (entry.isDirectory()) return filesUnder(file);
+    return /\.(ts|tsx|css)$/.test(entry.name) ? [file] : [];
+  });
+}
+
+describe("product names", () => {
+  it.each(LOCALES)("%s catalog no longer calls the blog kurl log", (locale) => {
+    const stale = entries(catalog(locale))
+      .filter(([, value]) => OLD_NAME.test(value))
+      .map(([key, value]) => `${key}: ${value}`);
+    expect(stale).toEqual([]);
+  });
+
+  it("no source file still carries the old blog name", () => {
+    const stale = ROOTS.flatMap(filesUnder)
+      .filter((file) => file !== SELF)
+      .flatMap((file) =>
+        fs
+          .readFileSync(file, "utf8")
+          .split("\n")
+          .flatMap((line, index) => (OLD_NAME.test(line) ? [`${file}:${index + 1} ${line.trim()}`] : [])),
+      );
+    expect(stale).toEqual([]);
+  });
+
+  it.each(LOCALES)("%s names the two products side by side as kurl and kurl links", (locale) => {
+    const messages = catalog(locale) as {
+      nav: { apps: { blogLabel: string; linksLabel: string } };
+      more: { apps: { blog: string; links: string } };
+      settings: { apiKeys: { usageBlog: string; usageLinks: string } };
+    };
+    const links = LINKS_NAME[locale];
+    expect(messages.nav.apps.blogLabel).toBe("kurl");
+    expect(messages.nav.apps.linksLabel).toBe(links);
+    expect(messages.settings.apiKeys.usageBlog).toBe("kurl");
+    expect(messages.settings.apiKeys.usageLinks).toBe(links);
+    expect(messages.more.apps.links).toContain(links);
+    expect(messages.more.apps.blog).not.toContain(links);
+    expect(messages.more.apps.blog).toContain("kurl");
+  });
+});

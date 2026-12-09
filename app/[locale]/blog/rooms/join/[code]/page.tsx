@@ -12,13 +12,13 @@ export async function generateMetadata({
   const { locale, code } = await params;
   const t = await getTranslations({ locale, namespace: "rooms" });
   const landing = await fetchRoomInviteLanding(code);
-  if (!landing) return { title: "kurl log", robots: { index: false } };
+  if (!landing) return { title: "kurl", robots: { index: false } };
   const description = landing.inviter ? t("invitedBy", { name: personName(landing.inviter) }) : undefined;
   return {
-    title: `${landing.roomName} · kurl log`,
+    title: `${landing.roomName} · kurl`,
     description,
     robots: { index: false },
-    openGraph: { title: landing.roomName, description, siteName: "kurl log" },
+    openGraph: { title: landing.roomName, description, siteName: "kurl" },
   };
 }
 

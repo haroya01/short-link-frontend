@@ -77,7 +77,7 @@
     "emptyBody": "첫 글을 발행하면 여기에 가장 먼저 보여요.",
     "emptyFollowingTitle": "팔로우한 작가의 글이 없어요",
     "emptyTagTitle": "이 주제의 글이 없어요",
-    "topicsIntro": "kurl log 글에 붙은 주제와 최근 글이에요.",
+    "topicsIntro": "kurl 글에 붙은 주제와 최근 글이에요.",
     "topicsRecent": "최근 글",
     "searchPlaceholder": "글·노트·태그·작성자 검색",
     "searchLabel": "검색",
@@ -1146,9 +1146,9 @@
     "write": "글쓰기",
     "apps": {
       "trigger": "다른 앱",
-      "linksLabel": "Links",
+      "linksLabel": "kurl 링크",
       "linksHint": "단축 링크 · QR · 캠페인 · CTA · 통계",
-      "blogLabel": "Blog",
+      "blogLabel": "kurl",
       "blogHint": "글쓰기 · 작가 페이지 · 독자 분석"
     },
     "links": "링크",
@@ -3023,8 +3023,8 @@
     },
     "appsTitle": "앱",
     "apps": {
-      "links": "kurl.me 앱",
-      "blog": "컬로그 앱"
+      "links": "kurl 링크 앱",
+      "blog": "kurl 앱"
     },
     "appsScanHint": "폰 카메라로 QR을 찍으면 App Store가 열려요",
     "accountTitle": "계정",
@@ -3574,8 +3574,8 @@
       "revokeConfirmBody": "이 키로 오는 요청은 바로 거절돼요.",
       "loadError": "API 키를 불러오지 못했어요.",
       "retry": "다시 시도",
-      "usageLinks": "링크",
-      "usageBlog": "kurl log"
+      "usageLinks": "kurl 링크",
+      "usageBlog": "kurl"
     },
     "exportFailed": "내려받지 못했어요."
   },
@@ -3972,7 +3972,7 @@
     "subtitle": "로그인하면 쓰던 글과 임시저장, 시리즈를 이어서 쓸 수 있어요.",
     "google": "Google 계정으로 로그인",
     "browse": "로그인 없이 둘러보기",
-    "heading": "kurl log에 로그인",
+    "heading": "kurl에 로그인",
     "consent": "계속하면 <terms>이용약관</terms>과 <privacy>개인정보처리방침</privacy>에 동의하게 돼요."
   },
   "ctaLibrary": {

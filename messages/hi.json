@@ -77,7 +77,7 @@
     "emptyBody": "प्रकाशित करने वाले पहले व्यक्ति बनें।",
     "emptyFollowingTitle": "आप जिन लेखकों को फ़ॉलो करते हैं उनकी कोई पोस्ट नहीं",
     "emptyTagTitle": "इस विषय में अभी कोई पोस्ट नहीं",
-    "topicsIntro": "kurl log की पोस्ट के विषय और नवीनतम पोस्ट।",
+    "topicsIntro": "kurl की पोस्ट के विषय और नवीनतम पोस्ट।",
     "topicsRecent": "नवीनतम पोस्ट",
     "searchPlaceholder": "पोस्ट, नोट, टैग, लेखक खोजें",
     "searchLabel": "खोजें",
@@ -1146,9 +1146,9 @@
     "write": "लिखें",
     "apps": {
       "trigger": "अन्य ऐप",
-      "linksLabel": "Links",
+      "linksLabel": "kurl लिंक",
       "linksHint": "छोटे लिंक · QR · कैंपेन · CTA · आँकड़े",
-      "blogLabel": "Blog",
+      "blogLabel": "kurl",
       "blogHint": "लेखन · लेखक पेज · पाठक विश्लेषण"
     },
     "links": "लिंक",
@@ -3023,8 +3023,8 @@
     },
     "appsTitle": "ऐप",
     "apps": {
-      "links": "kurl.me ऐप",
-      "blog": "kurl log ऐप"
+      "links": "kurl लिंक ऐप",
+      "blog": "kurl ऐप"
     },
     "appsScanHint": "App Store खोलने के लिए फ़ोन कैमरे से QR स्कैन करें",
     "accountTitle": "खाता",
@@ -3547,8 +3547,8 @@
       "revokeConfirmBody": "इस कुंजी वाले अनुरोध तुरंत अस्वीकार हो जाएँगे।",
       "loadError": "API कुंजियाँ लोड नहीं हो सकीं।",
       "retry": "पुनः प्रयास करें",
-      "usageLinks": "लिंक",
-      "usageBlog": "kurl log"
+      "usageLinks": "kurl लिंक",
+      "usageBlog": "kurl"
     },
     "customDomains": {
       "title": "कस्टम डोमेन",
@@ -3972,7 +3972,7 @@
     "subtitle": "अपनी पोस्ट, ड्राफ़्ट और सीरीज़ वहीं से जारी रखने के लिए साइन इन करें।",
     "google": "Google के साथ जारी रखें",
     "browse": "बिना साइन इन के देखें",
-    "heading": "kurl log में साइन इन करें",
+    "heading": "kurl में साइन इन करें",
     "consent": "जारी रखने पर, आप <terms>सेवा की शर्तों</terms> और <privacy>गोपनीयता नीति</privacy> से सहमत होते हैं।"
   },
   "ctaLibrary": {

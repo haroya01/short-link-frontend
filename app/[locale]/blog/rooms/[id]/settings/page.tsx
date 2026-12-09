@@ -6,7 +6,7 @@ import { RoomSettings } from "@/modules/rooms/components/room-settings";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "rooms" });
-  return { title: `${t("settingsTitle")} · kurl log`, robots: { index: false } };
+  return { title: `${t("settingsTitle")} · kurl`, robots: { index: false } };
 }
 
 export default async function RoomSettingsPage({ params }: { params: Promise<{ locale: string; id: string }> }) {

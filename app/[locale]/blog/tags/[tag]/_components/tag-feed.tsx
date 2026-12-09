@@ -32,7 +32,7 @@ const BLOG_URL =
 export async function tagFeedMetadata(locale: string, tag: string): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: "publicFeed" });
   const path = `/tags/${tag}`;
-  const title = `#${decodeURIComponent(tag)} · kurl log`;
+  const title = `#${decodeURIComponent(tag)} · kurl`;
   const description = t("tagFeedSubtitle");
   const url = `${BLOG_URL}/${locale}${path}`;
   // Without OG/twitter the tag feed unfurled as a bare title. Reuse the blog's generated card so a
@@ -53,7 +53,7 @@ export async function tagFeedMetadata(locale: string, tag: string): Promise<Meta
       description,
       url,
       type: "website",
-      siteName: "kurl log",
+      siteName: "kurl",
       images: [{ url: ogImage, width: 2400, height: 1260, alt: title }],
     },
     twitter: { card: "summary_large_image", title, description, images: [ogImage] },

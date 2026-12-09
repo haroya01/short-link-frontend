@@ -16,7 +16,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "publicFeed" });
-  const title = `${t("exploreTitle")} · kurl log`;
+  const title = `${t("exploreTitle")} · kurl`;
   const url = `${BLOG_URL}/${locale}/explore`;
   return {
     title,
@@ -27,7 +27,7 @@ export async function generateMetadata({
         "x-default": `${BLOG_URL}/${routing.defaultLocale}/explore`,
       },
     },
-    openGraph: { title, url, type: "website", siteName: "kurl log" },
+    openGraph: { title, url, type: "website", siteName: "kurl" },
   };
 }
 
