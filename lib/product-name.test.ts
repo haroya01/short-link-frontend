@@ -1,19 +1,14 @@
 import fs from "fs";
 import path from "path";
 import { describe, expect, it } from "vitest";
+import { LINKS_TITLE_TEMPLATE } from "@/lib/page-title";
 
 const LOCALES = ["ko", "en", "ja", "vi", "hi"] as const;
 const OLD_NAME = /kurl[\s._-]?(log(?![a-z])|ログ|लॉग)|컬로그/i;
 const ROOTS = ["app", "components", "hooks", "lib", "modules", "e2e", "i18n"];
 const SELF = path.join("lib", "product-name.test.ts");
 
-const LINKS_NAME: Record<(typeof LOCALES)[number], string> = {
-  ko: "kurl 링크",
-  en: "kurl links",
-  ja: "kurl リンク",
-  vi: "kurl links",
-  hi: "kurl लिंक",
-};
+const LINKS_NAME = "kurl.me";
 
 type Catalog = { [key: string]: string | Catalog };
 
@@ -56,21 +51,23 @@ describe("product names", () => {
     expect(stale).toEqual([]);
   });
 
-  it.each(LOCALES)("%s names the two products side by side as kurl and kurl links", (locale) => {
+  it.each(LOCALES)("%s names the two products side by side as kurl and kurl.me", (locale) => {
     const messages = catalog(locale) as {
-      nav: { apps: { blogLabel: string; linksLabel: string } };
+      meta: { title: string };
       more: { apps: { blog: string; links: string } };
       settings: { apiKeys: { usageBlog: string; usageLinks: string } };
       publicPost: { linkFullStats: string };
     };
-    const links = LINKS_NAME[locale];
-    expect(messages.nav.apps.blogLabel).toBe("kurl");
-    expect(messages.nav.apps.linksLabel).toBe(links);
     expect(messages.settings.apiKeys.usageBlog).toBe("kurl");
-    expect(messages.settings.apiKeys.usageLinks).toBe(links);
-    expect(messages.more.apps.links).toContain(links);
-    expect(messages.more.apps.blog).not.toContain(links);
+    expect(messages.settings.apiKeys.usageLinks).toBe(LINKS_NAME);
+    expect(messages.more.apps.links).toContain(LINKS_NAME);
+    expect(messages.more.apps.blog).not.toContain(LINKS_NAME);
     expect(messages.more.apps.blog).toContain("kurl");
-    expect(messages.publicPost.linkFullStats).toContain(links);
+    expect(messages.publicPost.linkFullStats).toContain(LINKS_NAME);
+    expect(messages.meta.title.startsWith(`${LINKS_NAME} · `)).toBe(true);
+  });
+
+  it("the link tool's tab titles end in kurl.me", () => {
+    expect(LINKS_TITLE_TEMPLATE).toBe(`%s · ${LINKS_NAME}`);
   });
 });

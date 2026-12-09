@@ -788,7 +788,7 @@
     "linkClicks": "क्लिक",
     "linkTopCountry": "शीर्ष देश",
     "linkTopDevice": "शीर्ष डिवाइस",
-    "linkFullStats": "kurl लिंक पर पूरे आँकड़े देखें",
+    "linkFullStats": "kurl.me पर पूरे आँकड़े देखें",
     "reportDetail": "विवरण (वैकल्पिक)",
     "reasons": {
       "SPAM": "स्पैम या विज्ञापन",
@@ -955,7 +955,7 @@
     "stateUnset": "अभी चुना नहीं गया। विश्लेषण बंद है।"
   },
   "meta": {
-    "title": "kurl · क्लिक विश्लेषण वाला URL शॉर्टनर",
+    "title": "kurl.me · क्लिक विश्लेषण वाला URL शॉर्टनर",
     "description": "लंबा URL छोटा करें और देखें कि हर क्लिक किस डिवाइस, चैनल और देश से आया, बॉट को छोड़कर।",
     "ogHeadlineTop": "छोटे URL +",
     "ogHeadlineBottom": "क्लिक विश्लेषण"
@@ -1146,9 +1146,9 @@
     "write": "लिखें",
     "apps": {
       "trigger": "अन्य ऐप",
-      "linksLabel": "kurl लिंक",
+      "linksLabel": "Links",
       "linksHint": "छोटे लिंक · QR · कैंपेन · CTA · आँकड़े",
-      "blogLabel": "kurl",
+      "blogLabel": "Blog",
       "blogHint": "लेखन · लेखक पेज · पाठक विश्लेषण"
     },
     "links": "लिंक",
@@ -3023,7 +3023,7 @@
     },
     "appsTitle": "ऐप",
     "apps": {
-      "links": "kurl लिंक ऐप",
+      "links": "kurl.me ऐप",
       "blog": "kurl ऐप"
     },
     "appsScanHint": "App Store खोलने के लिए फ़ोन कैमरे से QR स्कैन करें",
@@ -3547,7 +3547,7 @@
       "revokeConfirmBody": "इस कुंजी वाले अनुरोध तुरंत अस्वीकार हो जाएँगे।",
       "loadError": "API कुंजियाँ लोड नहीं हो सकीं।",
       "retry": "पुनः प्रयास करें",
-      "usageLinks": "kurl लिंक",
+      "usageLinks": "kurl.me",
       "usageBlog": "kurl"
     },
     "customDomains": {

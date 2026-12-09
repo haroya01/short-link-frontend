@@ -55,7 +55,7 @@ function LoginShell({ next = null }: { next?: string | null }) {
   return (
     <LoginPanel
       renderHome={(mark) => (
-        <Link href="/" aria-label="kurl" className="focus-ring block rounded-md">
+        <Link href="/" aria-label="kurl.me" className="focus-ring block rounded-md">
           {mark}
         </Link>
       )}

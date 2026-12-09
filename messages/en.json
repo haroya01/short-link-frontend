@@ -788,7 +788,7 @@
     "linkClicks": "clicks",
     "linkTopCountry": "top country",
     "linkTopDevice": "top device",
-    "linkFullStats": "Full stats on kurl links",
+    "linkFullStats": "Full stats on kurl.me",
     "reportDetail": "Details (optional)",
     "reasons": {
       "SPAM": "Spam or advertising",
@@ -955,7 +955,7 @@
     "stateUnset": "Not chosen yet. Analytics is off."
   },
   "meta": {
-    "title": "kurl · URL shortener with click analytics",
+    "title": "kurl.me · URL shortener with click analytics",
     "description": "Shorten a long URL and see which device, channel, and country each click came from, with bots left out.",
     "ogHeadlineTop": "Short URLs +",
     "ogHeadlineBottom": "Click analytics"
@@ -1146,9 +1146,9 @@
     "write": "Write",
     "apps": {
       "trigger": "Other apps",
-      "linksLabel": "kurl links",
+      "linksLabel": "Links",
       "linksHint": "Short links · QR · Campaigns · CTA · Stats",
-      "blogLabel": "kurl",
+      "blogLabel": "Blog",
       "blogHint": "Writing · Author page · Reader analytics"
     },
     "links": "Links",
@@ -3023,7 +3023,7 @@
     },
     "appsTitle": "Apps",
     "apps": {
-      "links": "kurl links app",
+      "links": "kurl.me app",
       "blog": "kurl app"
     },
     "appsScanHint": "Scan the QR with your phone camera to open the App Store",
@@ -3547,7 +3547,7 @@
       "revokeConfirmBody": "Requests with this key are rejected right away.",
       "loadError": "Couldn't load your API keys.",
       "retry": "Retry",
-      "usageLinks": "kurl links",
+      "usageLinks": "kurl.me",
       "usageBlog": "kurl"
     },
     "customDomains": {

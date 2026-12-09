@@ -89,7 +89,7 @@ export async function generateMetadata({
     openGraph: {
       type: "website",
       url: `${SITE_URL}/${locale}`,
-      siteName: "kurl",
+      siteName: "kurl.me",
       title,
       description,
       locale: locale === "ko" ? "ko_KR" : locale === "ja" ? "ja_JP" : "en_US",
@@ -163,7 +163,7 @@ export default async function RootLayout({
       {
         "@type": "WebSite",
         url: SITE_URL,
-        name: "kurl",
+        name: "kurl.me",
         inLanguage: locale,
         potentialAction: {
           "@type": "SearchAction",
@@ -176,8 +176,7 @@ export default async function RootLayout({
       // infer "website" from the WebSite node above and the SERP loses a major brand surface.
       {
         "@type": "SoftwareApplication",
-        name: "kurl",
-        alternateName: "kurl.me",
+        name: "kurl.me",
         url: SITE_URL,
         featureList: ABILITY_GROUPS.flatMap((group) => group.items.map((item) => abilities(`${group.key}.items.${item}`))),
         sameAs: [appStoreUrl("links"), appStoreUrl("blog")],

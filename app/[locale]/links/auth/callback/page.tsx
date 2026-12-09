@@ -57,7 +57,7 @@ export default function AuthCallbackPage() {
   }, [router, t]);
 
   const home = (mark: ReactNode) => (
-    <Link href="/" aria-label="kurl" className="focus-ring block rounded-md">
+    <Link href="/" aria-label="kurl.me" className="focus-ring block rounded-md">
       {mark}
     </Link>
   );

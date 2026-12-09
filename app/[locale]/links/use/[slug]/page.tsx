@@ -37,7 +37,7 @@ export async function generateMetadata({
         "x-default": `${SITE_URL}/${routing.defaultLocale}/use/${slug}`,
       },
     },
-    openGraph: { title: c.title, description: c.description, url, type: "website", siteName: "kurl" },
+    openGraph: { title: c.title, description: c.description, url, type: "website", siteName: "kurl.me" },
     twitter: { card: "summary", title: c.title, description: c.description },
   };
 }

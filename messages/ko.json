@@ -788,7 +788,7 @@
     "linkClicks": "클릭",
     "linkTopCountry": "상위 국가",
     "linkTopDevice": "상위 기기",
-    "linkFullStats": "kurl 링크에서 전체 통계 보기",
+    "linkFullStats": "kurl.me에서 전체 통계 보기",
     "reportDetail": "세부 내용 (선택)",
     "reasons": {
       "SPAM": "스팸·광고",
@@ -871,7 +871,7 @@
     }
   },
   "meta": {
-    "title": "kurl · URL 단축과 클릭 분석",
+    "title": "kurl.me · URL 단축과 클릭 분석",
     "description": "긴 주소를 짧게 줄이고, 어느 기기·채널·나라에서 눌렸는지 봇을 빼고 보여 드려요.",
     "ogHeadlineTop": "URL 단축 +",
     "ogHeadlineBottom": "클릭 분석"
@@ -1146,9 +1146,9 @@
     "write": "글쓰기",
     "apps": {
       "trigger": "다른 앱",
-      "linksLabel": "kurl 링크",
+      "linksLabel": "Links",
       "linksHint": "단축 링크 · QR · 캠페인 · CTA · 통계",
-      "blogLabel": "kurl",
+      "blogLabel": "Blog",
       "blogHint": "글쓰기 · 작가 페이지 · 독자 분석"
     },
     "links": "링크",
@@ -3023,7 +3023,7 @@
     },
     "appsTitle": "앱",
     "apps": {
-      "links": "kurl 링크 앱",
+      "links": "kurl.me 앱",
       "blog": "kurl 앱"
     },
     "appsScanHint": "폰 카메라로 QR을 찍으면 App Store가 열려요",
@@ -3574,7 +3574,7 @@
       "revokeConfirmBody": "이 키로 오는 요청은 바로 거절돼요.",
       "loadError": "API 키를 불러오지 못했어요.",
       "retry": "다시 시도",
-      "usageLinks": "kurl 링크",
+      "usageLinks": "kurl.me",
       "usageBlog": "kurl"
     },
     "exportFailed": "내려받지 못했어요."

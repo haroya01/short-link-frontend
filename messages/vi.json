@@ -802,7 +802,7 @@
     "linkClicks": "lượt nhấp",
     "linkTopCountry": "quốc gia hàng đầu",
     "linkTopDevice": "thiết bị hàng đầu",
-    "linkFullStats": "Xem thống kê đầy đủ trên kurl links",
+    "linkFullStats": "Xem thống kê đầy đủ trên kurl.me",
     "reportDetail": "Chi tiết (tùy chọn)",
     "reasons": {
       "SPAM": "Spam hoặc quảng cáo",
@@ -955,7 +955,7 @@
     "stateUnset": "Bạn chưa chọn. Phân tích đang tắt."
   },
   "meta": {
-    "title": "kurl · Rút gọn URL kèm phân tích lượt nhấp",
+    "title": "kurl.me · Rút gọn URL kèm phân tích lượt nhấp",
     "description": "Rút gọn một URL dài và xem mỗi lượt nhấp đến từ thiết bị, kênh và quốc gia nào, không tính bot.",
     "ogHeadlineTop": "URL ngắn +",
     "ogHeadlineBottom": "Phân tích lượt nhấp"
@@ -1146,9 +1146,9 @@
     "write": "Viết",
     "apps": {
       "trigger": "Ứng dụng khác",
-      "linksLabel": "kurl links",
+      "linksLabel": "Liên kết",
       "linksHint": "Liên kết ngắn · QR · Chiến dịch · CTA · Thống kê",
-      "blogLabel": "kurl",
+      "blogLabel": "Blog",
       "blogHint": "Viết · Trang tác giả · Phân tích độc giả"
     },
     "links": "Liên kết",
@@ -3023,7 +3023,7 @@
     },
     "appsTitle": "Ứng dụng",
     "apps": {
-      "links": "Ứng dụng kurl links",
+      "links": "Ứng dụng kurl.me",
       "blog": "Ứng dụng kurl"
     },
     "appsScanHint": "Quét mã QR bằng camera điện thoại để mở App Store",
@@ -3547,7 +3547,7 @@
       "revokeConfirmBody": "Yêu cầu dùng khóa này sẽ bị từ chối ngay.",
       "loadError": "Không tải được khóa API.",
       "retry": "Thử lại",
-      "usageLinks": "kurl links",
+      "usageLinks": "kurl.me",
       "usageBlog": "kurl"
     },
     "customDomains": {

@@ -14,7 +14,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, slug } = await params;
   const result = await loadEvent(slug);
-  if (!result.ok) return { title: "kurl", robots: { index: false } };
+  if (!result.ok) return { title: "kurl.me", robots: { index: false } };
   const event = result.event;
   const url = `${SITE_URL}/${locale}/e/${event.slug}`;
   const when = await eventWhen(event, locale);
@@ -22,7 +22,7 @@ export async function generateMetadata({
     .filter(Boolean)
     .join(" · ");
   return {
-    title: `${event.title} · kurl`,
+    title: `${event.title} · kurl.me`,
     description,
     alternates: { canonical: url },
     openGraph: {
@@ -30,7 +30,7 @@ export async function generateMetadata({
       description,
       url,
       type: "website",
-      siteName: "kurl",
+      siteName: "kurl.me",
     },
     twitter: {
       card: "summary_large_image",

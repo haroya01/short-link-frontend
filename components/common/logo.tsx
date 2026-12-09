@@ -3,11 +3,12 @@ import { cn } from "@/lib/utils";
 type Props = {
   className?: string;
   showText?: boolean;
+  variant?: "kurl" | "kurl.me";
   /** Tags the mark's lines so a `.mark-hoverable` ancestor can replay the warp line-draw on hover. */
   animated?: boolean;
 };
 
-export function Logo({ className, showText = true, animated = false }: Props) {
+export function Logo({ className, showText = true, variant = "kurl", animated = false }: Props) {
   return (
     // 마크-워드마크 7px — 8px 는 마크가 워드마크와 따로 놀아 좌측 끝 3줄이 메뉴 버튼처럼 읽혔다.
     <span className={cn("inline-flex items-center gap-[7px] text-accent-600", className)}>
@@ -22,6 +23,7 @@ export function Logo({ className, showText = true, animated = false }: Props) {
           style={{ letterSpacing: "-0.04em" }}
         >
           kurl
+          {variant === "kurl.me" && <span className="text-slate-400">.me</span>}
         </span>
       )}
     </span>
