@@ -4,12 +4,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { BarChart3 } from "lucide-react";
 
 const auth = vi.hoisted(() => ({ authenticated: false, ready: true, signInWithGoogle: vi.fn() }));
+const route = vi.hoisted(() => ({ pathname: "/ko/blog" }));
+
 
 vi.mock("next-intl", () => ({
   useTranslations: (ns: string) =>
     Object.assign((key: string) => `${ns}.${key}`, { rich: (key: string) => `${ns}.${key}` }),
 }));
 vi.mock("@/lib/auth", () => ({ useAuth: () => auth }));
+vi.mock("next/navigation", () => ({ usePathname: () => route.pathname }));
 vi.mock("@/components/auth/apple-sign-in-button", () => ({ AppleSignInButton: () => null }));
 
 import { askToSignIn, LoginPromptHost } from "./login-prompt";
@@ -23,6 +26,7 @@ beforeEach(() => {
   vi.stubGlobal("matchMedia", (media: string) => ({ matches: false, media, addEventListener() {}, removeEventListener() {} }));
   auth.authenticated = false;
   auth.ready = true;
+  route.pathname = "/ko/blog";
   auth.signInWithGoogle.mockReset();
   container = document.createElement("div");
   document.body.appendChild(container);
@@ -112,6 +116,67 @@ describe("the one sign-in sheet", () => {
 
     await act(async () => root.render(createElement(LoginPromptHost)));
     expect(then).toHaveBeenCalledTimes(1);
+  });
+
+  it("a held tap that turns out to be signed out gets the same sheet, with its one line and Google", async () => {
+    auth.ready = false;
+    await act(async () => root.render(createElement(LoginPromptHost)));
+    await ask("like");
+    expect(sheet()).toBeNull();
+
+    auth.ready = true;
+    await act(async () => root.render(createElement(LoginPromptHost)));
+    const dialog = sheet()!;
+    expect(dialog.querySelector("h2")?.textContent).toBe("loginPrompt.like");
+    const google = [...dialog.querySelectorAll("button")].find((b) => b.textContent === "loginPrompt.google")!;
+    await act(async () => google.click());
+    expect(auth.signInWithGoogle).toHaveBeenCalledTimes(1);
+  });
+
+  it("drops a held tap once the person has moved to another screen, signed in or not", async () => {
+    for (const authenticated of [true, false]) {
+      auth.ready = false;
+      auth.authenticated = false;
+      route.pathname = "/ko/blog";
+      const then = vi.fn();
+      await act(async () => root.render(createElement(LoginPromptHost)));
+      await act(async () => askToSignIn("reply", undefined, then));
+
+      route.pathname = "/ko/blog/rooms";
+      await act(async () => root.render(createElement(LoginPromptHost)));
+      auth.ready = true;
+      auth.authenticated = authenticated;
+      await act(async () => root.render(createElement(LoginPromptHost)));
+      await settle();
+
+      expect(then).not.toHaveBeenCalled();
+      expect(sheet()).toBeNull();
+    }
+  });
+
+  it("keeps a held tap through a change that stays on the same screen", async () => {
+    auth.ready = false;
+    const then = vi.fn();
+    await act(async () => root.render(createElement(LoginPromptHost)));
+    await act(async () => askToSignIn("reply", undefined, then));
+    await act(async () => root.render(createElement(LoginPromptHost)));
+
+    auth.ready = true;
+    auth.authenticated = true;
+    await act(async () => root.render(createElement(LoginPromptHost)));
+    expect(then).toHaveBeenCalledTimes(1);
+  });
+
+  it("leaves an open sheet alone when the screen changes under it", async () => {
+    await act(async () => root.render(createElement(LoginPromptHost)));
+    await ask("follow");
+    expect(sheet()?.querySelector("h2")?.textContent).toBe("loginPrompt.follow");
+
+    route.pathname = "/ko/blog/explore";
+    await act(async () => root.render(createElement(LoginPromptHost)));
+    expect(sheet()?.querySelector("h2")?.textContent).toBe("loginPrompt.follow");
+    await act(async () => document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })));
+    await settle();
   });
 
   it("a sign-in-only page shows one line and a button that opens the sheet with the same line", async () => {

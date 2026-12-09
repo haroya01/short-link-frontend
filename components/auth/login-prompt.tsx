@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react"
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/lib/auth";
 import { linksHref } from "@/lib/host";
@@ -77,12 +78,20 @@ export function askToSignIn(reason: SignInReason, next?: string, then?: () => vo
 export function LoginPromptHost() {
   const ask = useSyncExternalStore(subscribe, () => asked, () => null);
   const { authenticated, ready } = useAuth();
+  const pathname = usePathname();
+  const askedOn = useRef(pathname);
   const open = ask !== null && ready && !authenticated;
   const shown = useRef<Ask | null>(null);
   if (open) shown.current = ask;
   const { mounted: present, closing } = usePresence(open, 240);
   const [here, setHere] = useState(false);
   useEffect(() => setHere(true), []);
+
+  useEffect(() => {
+    if (askedOn.current === pathname) return;
+    askedOn.current = pathname;
+    if (asked !== null && !ready) set(null);
+  }, [pathname, ready]);
 
   useEffect(() => {
     if (ask === null || !ready || !authenticated) return;
