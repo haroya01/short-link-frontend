@@ -26,6 +26,7 @@ const BLOG_SIGNED_IN: [string, string][] = [
   ["/ko/blog/follow-requests", "팔로우 요청 · kurl"],
   ["/ko/blog/leads", "수집된 이메일 · kurl"],
   ["/ko/blog/webhooks", "웹훅 · kurl"],
+  ["/ko/blog/rooms", "방 · kurl"],
 ];
 
 const PUBLIC: [string, string][] = [
@@ -41,12 +42,23 @@ const PUBLIC: [string, string][] = [
 ];
 
 test.describe("탭 제목", () => {
-  for (const [path, title] of [...SIGNED_IN, ...BLOG_SIGNED_IN]) {
+  for (const [path, title] of SIGNED_IN) {
     test(`${path} 는 "${title}"`, async ({ page }) => {
       await signIn(page);
       await mockBackend(page, {});
       await page.goto(path);
       await expect(page).toHaveTitle(title);
+    });
+  }
+
+  for (const [path, title] of BLOG_SIGNED_IN) {
+    test(`${path} 는 "${title}" 이고 사이트 이름은 kurl`, async ({ page }) => {
+      await signIn(page);
+      await mockBackend(page, {});
+      await page.goto(path);
+      await expect(page).toHaveTitle(title);
+      await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute("content", "kurl");
+      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/blog\/opengraph-image/);
     });
   }
 
