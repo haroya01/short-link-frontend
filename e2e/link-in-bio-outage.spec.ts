@@ -9,7 +9,7 @@ test.describe("백엔드 순단 중의 명함", () => {
     await expect(page.getByText("불러오지 못했어요")).toBeVisible();
     await expect(page.getByRole("button", { name: "다시 시도" })).toBeVisible();
     await expect(page.getByTestId("not-found")).toHaveCount(0);
-    await expect(page).toHaveTitle("@dohyun · kurl");
+    await expect(page).toHaveTitle("@dohyun · kurl.me");
   });
 
   test("공유 카드 이미지는 대체 카드로 그리고 캐시에 남기지 않는다", async ({ request }) => {

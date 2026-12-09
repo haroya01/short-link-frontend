@@ -55,9 +55,9 @@ export async function feedMetadata(locale: string): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: "publicFeed" });
   const url = `${BLOG_URL}/${locale}`;
   const description = t("metaDescription");
-  const ogTitle = `${t("mastheadTagline")} · kurl log`;
+  const ogTitle = `${t("mastheadTagline")} · kurl`;
   return {
-    title: "kurl log",
+    title: "kurl",
     description,
     alternates: {
       canonical: url,
@@ -72,7 +72,7 @@ export async function feedMetadata(locale: string): Promise<Metadata> {
     openGraph: {
       type: "website",
       url,
-      siteName: "kurl log",
+      siteName: "kurl",
       title: ogTitle,
       description,
       locale: OG_LOCALE[locale] ?? "en_US",

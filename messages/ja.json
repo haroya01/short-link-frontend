@@ -77,7 +77,7 @@
     "emptyBody": "最初に公開した記事がここに表示されます。",
     "emptyFollowingTitle": "フォロー中の作家の記事がありません",
     "emptyTagTitle": "このトピックの記事はまだありません",
-    "topicsIntro": "kurl log の記事についたトピックと最新記事です。",
+    "topicsIntro": "kurl の記事についたトピックと最新記事です。",
     "topicsRecent": "最新の記事",
     "searchPlaceholder": "記事・ノート・タグ・作者",
     "searchLabel": "検索",
@@ -788,7 +788,7 @@
     "linkClicks": "クリック",
     "linkTopCountry": "上位の国",
     "linkTopDevice": "上位のデバイス",
-    "linkFullStats": "kurl で詳しい統計を見る",
+    "linkFullStats": "kurl.me で詳しい統計を見る",
     "reportDetail": "詳細（任意）",
     "reasons": {
       "SPAM": "スパム・宣伝",
@@ -955,7 +955,7 @@
     "stateUnset": "未選択のため、分析はオフです。"
   },
   "meta": {
-    "title": "kurl · URL短縮とクリック分析",
+    "title": "kurl.me · URL短縮とクリック分析",
     "description": "長いURLを短くして、どの端末・チャネル・国から押されたかを、ボットを除いて表示します。",
     "ogHeadlineTop": "URL短縮 +",
     "ogHeadlineBottom": "クリック分析"
@@ -3024,7 +3024,7 @@
     "appsTitle": "アプリ",
     "apps": {
       "links": "kurl.me アプリ",
-      "blog": "kurl log アプリ"
+      "blog": "kurl アプリ"
     },
     "appsScanHint": "スマホのカメラでQRを読み取るとApp Storeが開きます",
     "accountTitle": "アカウント",
@@ -3547,8 +3547,8 @@
       "revokeConfirmBody": "このキーを使ったリクエストは、すぐに拒否されます。",
       "loadError": "APIキーを読み込めませんでした。",
       "retry": "再試行",
-      "usageLinks": "リンク",
-      "usageBlog": "kurl log"
+      "usageLinks": "kurl.me",
+      "usageBlog": "kurl"
     },
     "customDomains": {
       "title": "カスタムドメイン",
@@ -3972,7 +3972,7 @@
     "subtitle": "ログインすると、記事・下書き・シリーズの続きを書けます。",
     "google": "Googleでログイン",
     "browse": "ログインせずに見る",
-    "heading": "kurl logにログイン",
+    "heading": "kurlにログイン",
     "consent": "続行すると、<terms>利用規約</terms>および<privacy>プライバシーポリシー</privacy>に同意したものとみなされます。"
   },
   "ctaLibrary": {

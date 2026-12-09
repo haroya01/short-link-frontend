@@ -13,8 +13,8 @@ test("an author home names itself without a trailing slash, so the canonical is 
   expect([301, 307, 308]).toContain(slashed.status());
 });
 
-test("the blog home calls itself kurl log in the tab and in shared cards", async ({ page }) => {
+test("the blog home calls itself kurl in the tab and in shared cards", async ({ page }) => {
   await page.goto("/ko/blog");
-  await expect(page).toHaveTitle("kurl log");
-  await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute("content", "kurl log");
+  await expect(page).toHaveTitle("kurl");
+  await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute("content", "kurl");
 });

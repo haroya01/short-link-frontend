@@ -29,7 +29,7 @@ export async function generateMetadata({
       description,
       url: `${SITE_URL}/${locale}/showcase`,
       type: "website",
-      siteName: "kurl",
+      siteName: "kurl.me",
       images: [
         {
           url: `${SITE_URL}/${locale}/opengraph-image`,
@@ -67,7 +67,7 @@ export default async function ShowcasePage({
     description: t("meta.description"),
     url: `${SITE_URL}/${locale}/showcase`,
     inLanguage: locale,
-    isPartOf: { "@type": "WebSite", name: "kurl", url: SITE_URL },
+    isPartOf: { "@type": "WebSite", name: "kurl.me", url: SITE_URL },
   };
 
   return (

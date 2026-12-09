@@ -46,7 +46,7 @@ function BlogLoginShell({ next }: { next: string | null }) {
   return (
     <LoginPanel
       renderHome={(mark) => (
-        <a href={blogHref("/")} aria-label="kurl log" className="focus-ring block rounded-md">
+        <a href={blogHref("/")} aria-label="kurl" className="focus-ring block rounded-md">
           {mark}
         </a>
       )}

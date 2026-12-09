@@ -7,16 +7,16 @@ import { useTranslations } from "next-intl";
 import { blogHref, currentProduct, linksHref, type Product } from "@/lib/host";
 import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
 
-const PRODUCTS: { key: Product; href: () => string; hintKey: string }[] = [
-  { key: "links", href: () => linksHref("/"), hintKey: "linksHint" },
-  { key: "blog", href: () => blogHref("/"), hintKey: "blogHint" },
+const PRODUCTS: { key: Product; href: () => string; name: string; hintKey: string }[] = [
+  { key: "links", href: () => linksHref("/"), name: "kurl.me", hintKey: "linksHint" },
+  { key: "blog", href: () => blogHref("/"), name: "kurl", hintKey: "blogHint" },
 ];
 
 function Wordmark({ product, muted }: { product: Product; muted: string }) {
-  if (product === "blog") {
+  if (product === "links") {
     return (
       <>
-        <span className={muted}>blog.</span>kurl
+        kurl<span className={muted}>.me</span>
       </>
     );
   }
@@ -72,7 +72,7 @@ export function AppsGrid({ current }: { current?: Product }) {
           className="min-w-[1.75rem] text-[13px] font-semibold leading-none tracking-[-0.02em]"
           aria-hidden={!dest}
         >
-          {dest ? (dest.key === "blog" ? "kurl log" : "kurl") : null}
+          {dest?.name ?? null}
         </span>
         <ArrowUpRight className="h-3.5 w-3.5 text-slate-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       </a>

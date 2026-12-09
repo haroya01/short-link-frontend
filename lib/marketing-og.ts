@@ -34,7 +34,7 @@ export function marketingOg({
     openGraph: {
       type: "website",
       url,
-      siteName: "kurl",
+      siteName: "kurl.me",
       title,
       description,
       locale: OG_LOCALE[locale] ?? "en_US",

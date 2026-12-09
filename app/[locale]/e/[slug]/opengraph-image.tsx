@@ -3,7 +3,7 @@ import { OG, OgMark, loadAvatar, ogFonts } from "@/lib/og";
 import { eventWhen, loadEvent } from "./_lib/load-event";
 
 export const runtime = "nodejs";
-export const alt = "kurl";
+export const alt = "kurl.me";
 export const size = OG.size;
 export const contentType = "image/png";
 
@@ -29,7 +29,7 @@ export default async function EventOgImage({ params }: { params: Promise<{ local
     );
   }
 
-  const title = event ? clip(event.title, 30) : "kurl";
+  const title = event ? clip(event.title, 30) : "kurl.me";
   const when = event ? await eventWhen(event, locale) : null;
   const lines = [when ? `${when.day} ${when.time}` : null, event?.locationText ? clip(event.locationText, 36) : null].filter(
     (line): line is string => Boolean(line),
@@ -41,7 +41,7 @@ export default async function EventOgImage({ params }: { params: Promise<{ local
         <div style={{ display: "flex", alignItems: "center", gap: 26 }}>
           <OgMark width={104} />
           <div style={{ display: "flex", fontFamily: "Pretendard", fontSize: 56, fontWeight: 700, letterSpacing: -1.5, color: OG.ink }}>
-            kurl
+            kurl<span style={{ color: OG.faint }}>.me</span>
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>

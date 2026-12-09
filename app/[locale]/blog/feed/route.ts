@@ -6,7 +6,7 @@ import { isIndexable } from "@/modules/blog/lib/post-audience";
 
 export const revalidate = 300;
 
-/** kurl log recent-posts RSS — `blog.kurl.me/feed` (rewrites to /{locale}/blog/feed). */
+/** kurl recent-posts RSS — `blog.kurl.me/feed` (rewrites to /{locale}/blog/feed). */
 export async function GET(req: Request, { params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "publicFeed" });
@@ -16,7 +16,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ locale: 
   const items = result.ok ? result.data.items.filter(isIndexable).map(feedItemForRss) : [];
 
   const xml = buildRss({
-    title: "kurl log",
+    title: "kurl",
     link: origin,
     description: t("metaDescription"),
     selfUrl: publicSelfUrl(req),

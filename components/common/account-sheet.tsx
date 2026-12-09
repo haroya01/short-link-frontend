@@ -128,9 +128,9 @@ export function AccountSheet({ open, onClose }: { open: boolean; onClose: () => 
             home indicator. */}
         <div className="overflow-y-auto pb-[max(env(safe-area-inset-bottom),0.75rem)]">
         {/* The blog brand lives here on mobile (it's dropped from the slim top bar so the screen leads
-            with the author/post). This anchors the sheet as "where kurl log + the product switch are." */}
-        <a href={blogHref("/")} aria-label="kurl log" className="mark-hoverable flex items-center px-3 py-2">
-          <Logo variant="blog" />
+            with the author/post). This anchors the sheet as "where kurl + the product switch are." */}
+        <a href={blogHref("/")} aria-label="kurl" className="mark-hoverable flex items-center px-3 py-2">
+          <Logo />
         </a>
         <div className="my-1 h-px bg-slate-100 dark:bg-slate-800" />
 

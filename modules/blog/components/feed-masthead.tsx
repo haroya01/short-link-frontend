@@ -5,7 +5,7 @@ import { getTranslations } from "next-intl/server";
  * surfaces (a tag's feed, the topics index) reuse the SAME band with an overridden title/sub so they
  * read as the same product rather than separate pages. Optional `eyebrow` adds a small contextual
  * label (e.g. "주제") above the title. No eyebrow on the home feed: the sticky header already carries
- * the "kurl log" wordmark. Server component: no auth, no client state, no layout shift.
+ * the "kurl" wordmark. Server component: no auth, no client state, no layout shift.
  */
 export async function FeedMasthead({
   locale,

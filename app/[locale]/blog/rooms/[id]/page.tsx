@@ -6,7 +6,7 @@ import { RoomTimeline } from "@/modules/rooms/components/room-timeline";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "rooms" });
-  return { title: `${t("title")} · kurl log`, robots: { index: false } };
+  return { title: `${t("title")} · kurl`, robots: { index: false } };
 }
 
 export default async function RoomPage({ params }: { params: Promise<{ locale: string; id: string }> }) {

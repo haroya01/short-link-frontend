@@ -48,7 +48,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, username } = await params;
   const result = await loadProfile(username, locale, await searchParams);
-  if (!result.ok) return { title: `@${username} · kurl` };
+  if (!result.ok) return { title: `@${username} · kurl.me` };
   const profile = result.data;
   const entries = profile.entries ?? [];
   // og:image comes from ./opengraph-image.tsx (paper card: avatar + handle + bio, banner beside it).
@@ -56,20 +56,20 @@ export async function generateMetadata({
   // 공유 디버거 (https://developers.kakao.com/tool/debugger/sharing) to force-refresh.
   const profileUrl = `${SITE_URL}/${locale}/u/${profile.username}`;
   return {
-    title: `@${profile.username} · kurl`,
+    title: `@${profile.username} · kurl.me`,
     description: profile.bio ?? `${entries.filter((e) => e.kind === "LINK").length} links`,
     alternates: { canonical: profileUrl },
     ...(entries.length === 0 && profile.publishedPostCount === 0 ? { robots: { index: false } } : {}),
     openGraph: {
-      title: `@${profile.username} · kurl`,
+      title: `@${profile.username} · kurl.me`,
       description: profile.bio ?? undefined,
       url: profileUrl,
       type: "profile",
-      siteName: "kurl",
+      siteName: "kurl.me",
     },
     twitter: {
       card: "summary_large_image",
-      title: `@${profile.username} · kurl`,
+      title: `@${profile.username} · kurl.me`,
       description: profile.bio ?? undefined,
     },
   };

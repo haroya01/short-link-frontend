@@ -3,7 +3,7 @@ import { OG, OgMark, loadAvatar, ogFonts } from "@/lib/og";
 import { fetchProfile } from "./_lib/fetch-profile";
 
 export const runtime = "nodejs";
-export const alt = "kurl";
+export const alt = "kurl.me";
 export const size = OG.size;
 export const contentType = "image/png";
 
@@ -45,7 +45,7 @@ export default async function ProfileOgImage({
           <div style={{ display: "flex", alignItems: "center", gap: 26 }}>
             <OgMark width={104} />
             <div style={{ display: "flex", fontFamily: "Pretendard", fontSize: 56, fontWeight: 700, letterSpacing: -1.5, color: OG.ink }}>
-              kurl
+              kurl<span style={{ color: OG.faint }}>.me</span>
             </div>
           </div>
 
