@@ -13,10 +13,10 @@ const PRODUCTS: { key: Product; href: () => string; name: string; hintKey: strin
 ];
 
 function Wordmark({ product, muted }: { product: Product; muted: string }) {
-  if (product === "blog") {
+  if (product === "links") {
     return (
       <>
-        <span className={muted}>blog.</span>kurl
+        kurl<span className={muted}>.me</span>
       </>
     );
   }
