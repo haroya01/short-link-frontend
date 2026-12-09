@@ -150,6 +150,8 @@ export function NoteCard({
   const [conversationMuted, setConversationMutedState] = useState(note.conversationMuted === true);
   const [choosingReplyPolicy, setChoosingReplyPolicy] = useState(false);
   const [replying, setReplying] = useState(false);
+  const replyTap = useRef(startReply);
+  replyTap.current = startReply;
   const replyClosed = authenticated && note.canReply === false;
   const setsReplyPolicy =
     mine && note.inReplyToId === null && !note.author.remoteId && note.replyPolicy !== undefined;
@@ -287,7 +289,7 @@ export function NoteCard({
 
   function startReply() {
     if (!authenticated) {
-      askToSignIn("reply");
+      askToSignIn("reply", undefined, () => replyTap.current());
       return;
     }
     if (!replyClosed) setReplying(true);
@@ -905,7 +907,7 @@ export function RepostControl({
     <div ref={root} className="relative">
       <button
         type="button"
-        onClick={() => (authenticated ? setOpen((v) => !v) : askToSignIn("repost"))}
+        onClick={() => (authenticated ? setOpen((v) => !v) : askToSignIn("repost", undefined, () => setOpen(true)))}
         aria-haspopup="menu"
         aria-expanded={open}
         aria-pressed={reposted}

@@ -53,7 +53,7 @@ export type SignInReason =
   | "room"
   | "general";
 
-type Ask = { reason: SignInReason; next?: string };
+type Ask = { reason: SignInReason; next?: string; then?: () => void };
 
 let asked: Ask | null = null;
 const listeners = new Set<() => void>();
@@ -70,14 +70,14 @@ function subscribe(listener: () => void) {
   };
 }
 
-export function askToSignIn(reason: SignInReason, next?: string) {
-  set({ reason, next });
+export function askToSignIn(reason: SignInReason, next?: string, then?: () => void) {
+  set({ reason, next, then });
 }
 
 export function LoginPromptHost() {
   const ask = useSyncExternalStore(subscribe, () => asked, () => null);
-  const { authenticated } = useAuth();
-  const open = ask !== null && !authenticated;
+  const { authenticated, ready } = useAuth();
+  const open = ask !== null && ready && !authenticated;
   const shown = useRef<Ask | null>(null);
   if (open) shown.current = ask;
   const { mounted: present, closing } = usePresence(open, 240);
@@ -85,8 +85,10 @@ export function LoginPromptHost() {
   useEffect(() => setHere(true), []);
 
   useEffect(() => {
-    if (ask !== null && authenticated) set(null);
-  }, [ask, authenticated]);
+    if (ask === null || !ready || !authenticated) return;
+    set(null);
+    ask.then?.();
+  }, [ask, ready, authenticated]);
 
   useEffect(() => {
     if (!open) return;
